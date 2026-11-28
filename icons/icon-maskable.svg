@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MelyqraTech">
+  <rect width="512" height="512" fill="#0a0d14"/>
+  <g transform="rotate(-8 256 256) translate(156 156)" aria-hidden="true">
+    <rect x="0" y="0" width="100" height="100" rx="22" fill="#3b82f6"/>
+    <rect x="100" y="0" width="100" height="100" rx="22" fill="#7c5cff"/>
+    <rect x="0" y="100" width="100" height="100" rx="22" fill="#22d3ee"/>
+    <rect x="100" y="100" width="100" height="100" rx="22" fill="#b9e2d3"/>
+  </g>
+</svg>

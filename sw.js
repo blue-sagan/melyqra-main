@@ -7,14 +7,21 @@
  * - same-origin static assets: stale while revalidate
  * - web fonts: cache first, they rarely change
  */
-const CACHE = 'melyqratech-shell-v1';
+const CACHE = 'melyqratech-shell-v2';
 const PRECACHE = [
   './',
   './index.html',
+  './404.html',
+  './privacy.html',
+  './terms.html',
   './manifest.webmanifest',
+  './assets/css/style.css',
+  './assets/js/app.js',
+  './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon-512-maskable.png'
+  './icons/icon-512-maskable.png',
+  './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

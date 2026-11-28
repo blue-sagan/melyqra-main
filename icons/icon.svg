@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MelyqraTech">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1018"/>
+      <stop offset="1" stop-color="#0a0d14"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <g transform="rotate(-8 256 256) translate(112 112)" aria-hidden="true">
+    <rect x="0" y="0" width="144" height="144" rx="28" fill="#3b82f6"/>
+    <rect x="144" y="0" width="144" height="144" rx="28" fill="#7c5cff"/>
+    <rect x="0" y="144" width="144" height="144" rx="28" fill="#22d3ee"/>
+    <rect x="144" y="144" width="144" height="144" rx="28" fill="#b9e2d3"/>
+  </g>
+</svg>
