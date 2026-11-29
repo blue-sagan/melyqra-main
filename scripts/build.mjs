@@ -32,7 +32,7 @@ const imageWidths = [480, 768, 960];
 for (const image of responsiveImages) {
   const source = join(root, 'assets', 'img', image);
   if (!existsSync(source)) throw new Error('Missing source image: ' + image);
-  const base = image.replace(/\\.jpg$/i, '');
+  const base = image.slice(0, -4);
   for (const width of imageWidths) {
     await sharp(source)
       .resize({ width, withoutEnlargement: true })
