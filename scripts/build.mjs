@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,4 +22,27 @@ for (const directory of publicDirectories) {
   if (existsSync(source)) cpSync(source, join(output, directory), { recursive: true });
 }
 if (!existsSync(join(output, 'index.html'))) throw new Error('Public homepage was not copied');
-console.log('Built the Melyqra Tech public site into dist/');
+
+// Keep Worker fallback HTML synchronized with the exact pages copied into dist.
+// This prevents an older fallback page from reintroducing retired assets or metadata.
+const fallbackFiles = {
+  '/': 'index.html',
+  '/software-development': 'software-development.html',
+  '/ai-solutions': 'ai-solutions.html',
+  '/digital-solutions': 'digital-solutions.html',
+  '/mpesa-integration-kenya': 'mpesa-integration-kenya.html',
+  '/privacy': 'privacy.html',
+  '/terms': 'terms.html'
+};
+const fallbackPages = Object.fromEntries(
+  Object.entries(fallbackFiles).map(([route, file]) => [route, readFileSync(join(root, file), 'utf8')])
+);
+const workerPath = join(root, 'worker.js');
+const workerSource = readFileSync(workerPath, 'utf8');
+const updatedWorker = workerSource.replace(
+  /const PAGES = \\{[\\s\\S]*?\\};(?=\\nconst ROBOTS)/,
+  'const PAGES = ' + JSON.stringify(fallbackPages) + ';'
+);
+if (updatedWorker === workerSource) throw new Error('Could not synchronize Worker fallback pages');
+writeFileSync(workerPath, updatedWorker);
+console.log('Built the Melyqra Tech public site and synchronized Worker fallback pages into dist/.');
