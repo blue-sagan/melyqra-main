@@ -32,11 +32,20 @@ for (const path of ['/software-development', '/ai-solutions', '/digital-solution
 }
 assert.match(home, /"@type": "Organization"/, 'homepage includes organization structured data');
 assert.match(home, /"knowsAbout"/, 'organization schema describes the actual service areas');
-const sitemap = read('sitemap.xml');
-for (const [, canonical] of pages) {
-  assert.ok(sitemap.includes('<loc>' + canonical + '</loc>'), 'sitemap includes ' + canonical);
+const sitemapIndex = read('sitemap.xml');
+assert.match(sitemapIndex, /<sitemapindex\b/, 'root sitemap is a sitemap index');
+for (const child of [
+  'https://melyqratech.site/sitemap-main.xml',
+  'https://melyqra.melyqratech.site/sitemap.xml',
+  'https://ihotel.melyqratech.site/sitemap.xml'
+]) {
+  assert.ok(sitemapIndex.includes('<loc>' + child + '</loc>'), 'sitemap index includes ' + child);
 }
-assert.ok(read('robots.txt').includes('https://melyqratech.site/sitemap.xml'), 'robots.txt declares the sitemap');
+const mainSitemap = read('sitemap-main.xml');
+for (const [, canonical] of pages) {
+  assert.ok(mainSitemap.includes('<loc>' + canonical + '</loc>'), 'main sitemap includes ' + canonical);
+}
+assert.ok(read('robots.txt').includes('https://melyqratech.site/sitemap.xml'), 'robots.txt declares the master sitemap');
 assert.ok(existsSync(join(dist, 'assets/css/style.css')), 'site stylesheet is included');
 assert.ok(existsSync(join(dist, 'icons/icon-512.png')), 'site icon is included');
 console.log('SEO checks passed for all Melyqra Tech public pages.');
