@@ -1,6 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = join(root, 'dist');
@@ -20,6 +21,24 @@ for (const file of publicFiles) {
 for (const directory of publicDirectories) {
   const source = join(root, directory);
   if (existsSync(source)) cpSync(source, join(output, directory), { recursive: true });
+}
+
+const responsiveImages = [
+  'ihotel-workspace.jpg',
+  'ihotel-dashboard.jpg',
+  'melyqra-ledger.jpg'
+];
+const imageWidths = [480, 768, 960];
+for (const image of responsiveImages) {
+  const source = join(root, 'assets', 'img', image);
+  if (!existsSync(source)) throw new Error('Missing source image: ' + image);
+  const base = image.replace(/\\.jpg$/i, '');
+  for (const width of imageWidths) {
+    await sharp(source)
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 76, effort: 4 })
+      .toFile(join(output, 'assets', 'img', base + '-' + width + '.webp'));
+  }
 }
 if (!existsSync(join(output, 'index.html'))) throw new Error('Public homepage was not copied');
 
