@@ -20,6 +20,7 @@ export default {
     if (url.pathname === "/sitemap.xml") return textResponse(SITEMAP, "application/xml; charset=utf-8", request.method);
     if (url.pathname === "/sitemap-main.xml") return textResponse(MAIN_SITEMAP, "application/xml; charset=utf-8", request.method);
     let path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
+    if (path === "/index.html") return Response.redirect(new URL("/", url), 301);
     if (path.endsWith(".html")) {
       const clean = path.slice(0, -5) || "/";
       if (PAGES[clean]) return Response.redirect(new URL(clean, url), 301);
