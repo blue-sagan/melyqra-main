@@ -27,12 +27,14 @@ jobs:
         run: npm run build
       - name: Verify SEO metadata and deploy contents
         run: npm test
-      - name: Deploy to the existing Melyqra Tech Worker
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+      - name: Require Cloudflare deployment credentials
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID repository secret"; exit 1; }
+      - name: Deploy Melyqra Tech to Cloudflare Workers
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: npx --yes wrangler@4 deploy --config wrangler.jsonc
-      - name: Report deployment credentials not configured
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '')
-        run: echo "Build and SEO checks passed; deployment skipped because CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing." >> "$GITHUB_STEP_SUMMARY"
       - name: Summarize pull request
         if: github.event_name == 'pull_request'
         run: echo "SEO build and deploy-output checks passed. Production deploy runs after merge to main." >> "$GITHUB_STEP_SUMMARY"
