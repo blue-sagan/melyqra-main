@@ -7,7 +7,7 @@ const output = join(root, 'dist');
 const publicFiles = [
   'index.html', 'software-development.html', 'ai-solutions.html',
   'digital-solutions.html', 'mpesa-integration-kenya.html', 'privacy.html', 'terms.html',
-  '404.html', 'robots.txt', 'sitemap.xml', 'sitemap-main.xml', 'manifest.webmanifest', 'sw.js'
+  '404.html', 'robots.txt', 'b050eaf5099644ee98df14fa194bca04.txt', 'sitemap.xml', 'sitemap-main.xml', 'manifest.webmanifest', 'sw.js'
 ];
 const publicDirectories = ['assets', 'icons'];
 
