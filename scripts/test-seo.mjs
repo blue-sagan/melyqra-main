@@ -35,6 +35,15 @@ for (const path of ['/software-development', '/ai-solutions', '/digital-solution
 }
 assert.match(home, /"@type": "Organization"/, 'homepage includes organization structured data');
 assert.match(home, /"knowsAbout"/, 'organization schema describes the actual service areas');
+assert.match(home, /"logo":\s*\{\s*"@type":\s*"ImageObject"/, 'organization schema includes the company logo');
+assert.match(home, /"contactPoint":\s*\{/, 'organization schema includes the published sales contact');
+assert.doesNotMatch(home, /"price":\s*"0"/, 'software products do not advertise unverified zero pricing');
+assert.ok(!home.includes('>Netlify</span>'), 'public technology stack does not list the retired hosting provider');
+for (const [file] of pages) {
+  const html = read(file);
+  const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
+  assert.ok(description.length <= 160, file + ' meta description is at most 160 characters');
+}
 const sitemapIndex = read('sitemap.xml');
 assert.match(sitemapIndex, /<sitemapindex\b/, 'root sitemap is a sitemap index');
 for (const child of [
