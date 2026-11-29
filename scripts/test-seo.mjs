@@ -22,6 +22,8 @@ for (const [file, canonical] of pages) {
   assert.match(html, /<meta name="description" content="[^"]+"/i, file + ' has a meta description');
   assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), file + ' has the correct canonical');
   assert.match(html, /<h1\b/i, file + ' has a primary heading');
+  const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
+  assert.ok(pageTitle.length <= 60, file + ' title is at most 60 characters');
 }
 const home = read('index.html');
 const title = home.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
