@@ -44,6 +44,14 @@ for (const [file] of pages) {
   const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
   assert.ok(description.length <= 160, file + ' meta description is at most 160 characters');
 }
+for (const file of [...pages.map(([name]) => name), '404.html']) {
+  const html = read(file);
+  assert.doesNotMatch(html, /fonts\.(?:googleapis|gstatic)\.com/i, file + ' does not request blocking third-party web fonts');
+}
+const stylesheet = read('assets/css/style.css');
+assert.match(stylesheet, /--display:\s*ui-sans-serif/, 'display typography uses a system font stack');
+assert.doesNotMatch(stylesheet, /Space Grotesk|JetBrains Mono/, 'stylesheet does not depend on remotely hosted font families');
+
 const sitemapIndex = read('sitemap.xml');
 assert.match(sitemapIndex, /<sitemapindex\b/, 'root sitemap is a sitemap index');
 for (const child of [

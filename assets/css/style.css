@@ -29,9 +29,9 @@
   --glow-cyan: rgba(34, 211, 238, 0.25);
   --glow-violet: rgba(124, 92, 255, 0.28);
 
-  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --page: min(1200px, calc(100% - 56px));
   --page-wide: min(1320px, calc(100% - 56px));
