@@ -55,9 +55,9 @@ assert.doesNotMatch(stylesheet, /Space Grotesk|JetBrains Mono/, 'stylesheet does
 const homeImage = home.match(/<img[^>]+ihotel-workspace\.jpg[^>]*>/i)?.[0] ?? '';
 assert.match(homeImage, /fetchpriority="high"/i, 'hero screenshot is prioritised for LCP');
 
-const workerSource = readFileSync(join(root, 'worker.js'), 'utf8');
-assert.doesNotMatch(workerSource, /fonts\.(?:googleapis|gstatic)\.com/i, 'Worker fallback pages do not reintroduce third-party font requests');
-const fallbackMatch = workerSource.match(/^const PAGES = (\{.*\});$/m);
+const fallbackWorkerSource = readFileSync(join(root, 'worker.js'), 'utf8');
+assert.doesNotMatch(fallbackWorkerSource, /fonts\.(?:googleapis|gstatic)\.com/i, 'Worker fallback pages do not reintroduce third-party font requests');
+const fallbackMatch = fallbackWorkerSource.match(/^const PAGES = (\{.*\});$/m);
 assert.ok(fallbackMatch, 'Worker fallback pages are generated as a JSON map');
 const fallbackPages = JSON.parse(fallbackMatch[1]);
 for (const [route, file] of [
