@@ -24,6 +24,15 @@ export default {
       const clean = path.slice(0, -5) || "/";
       if (PAGES[clean]) return Response.redirect(new URL(clean, url), 301);
     }
+    // Serve the built HTML files first. PAGES remains only as a safe fallback
+    // for older cached deployments; it must not override newer static assets.
+    const assetPath = path === "/" ? "/index.html" : path + ".html";
+    const assetUrl = new URL(assetPath, url);
+    assetUrl.search = url.search;
+    const assetRequest = new Request(assetUrl, request);
+    const assetResponse = await env.ASSETS.fetch(assetRequest);
+    if (assetResponse.status !== 404) return assetResponse;
+
     const page = PAGES[path];
     if (page) return textResponse(page, "text/html; charset=utf-8", request.method);
     return env.ASSETS.fetch(request);
