@@ -58,6 +58,7 @@ for (const [, canonical] of pages) {
   assert.ok(mainSitemap.includes('<loc>' + canonical + '</loc>'), 'main sitemap includes ' + canonical);
 }
 assert.ok(read('robots.txt').includes('https://melyqratech.site/sitemap.xml'), 'robots.txt declares the master sitemap');
+assert.equal(read('b050eaf5099644ee98df14fa194bca04.txt').trim(), 'b050eaf5099644ee98df14fa194bca04', 'IndexNow verification key is copied to the public root');
 assert.ok(existsSync(join(dist, 'assets/css/style.css')), 'site stylesheet is included');
 assert.ok(existsSync(join(dist, 'icons/icon-512.png')), 'site icon is included');
 
