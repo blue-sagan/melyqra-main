@@ -40,7 +40,7 @@ const fallbackPages = Object.fromEntries(
 const workerPath = join(root, 'worker.js');
 const workerSource = readFileSync(workerPath, 'utf8');
 const updatedWorker = workerSource.replace(
-  /const PAGES = \\{[\\s\\S]*?\\};(?=\\nconst ROBOTS)/,
+  /const PAGES = \{[\s\S]*?\};(?=\nconst ROBOTS)/,
   'const PAGES = ' + JSON.stringify(fallbackPages) + ';'
 );
 if (updatedWorker === workerSource) throw new Error('Could not synchronize Worker fallback pages');
