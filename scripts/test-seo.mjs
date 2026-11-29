@@ -46,7 +46,7 @@ for (const [file] of pages) {
 }
 for (const file of [...pages.map(([name]) => name), '404.html']) {
   const html = read(file);
-  assert.doesNotMatch(html, /fonts\.(?:googleapis|gstatic)\\.com/i, file + ' does not request blocking third-party web fonts');
+  assert.doesNotMatch(html, /fonts\.(?:googleapis|gstatic)\.com/i, file + ' does not request blocking third-party web fonts');
 }
 const stylesheet = read('assets/css/style.css');
 assert.match(stylesheet, /--display:\s*ui-sans-serif/, 'display typography uses a system font stack');
