@@ -54,4 +54,6 @@ assert.ok(workerSource.includes('const assetPath = path === "/" ? "/index.html" 
 assert.ok(workerSource.includes('const assetResponse = await env.ASSETS.fetch(assetRequest);'), 'Worker checks the current built asset before legacy page fallbacks');
 assert.ok(workerSource.includes('if (assetResponse.status !== 404) return assetResponse;'), 'Worker serves the built page whenever its asset exists');
 
+const workerConfig = JSON.parse(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'));
+assert.equal(workerConfig.assets.html_handling, 'none', 'asset HTML handling must not redirect internal .html fetches back to clean routes');
 console.log('SEO checks passed for all Melyqra Tech public pages and Worker asset routing.');
