@@ -72,6 +72,14 @@ for (const [route, file] of [
   assert.equal(fallbackPages[route], read(file), 'Worker fallback stays synchronized for ' + route);
 }
 
+for (const image of ['ihotel-workspace', 'ihotel-dashboard', 'melyqra-ledger']) {
+  for (const width of [480, 768, 960]) {
+    assert.ok(existsSync(join(dist, 'assets/img', image + '-' + width + '.webp')), image + ' has a generated ' + width + 'px WebP variant');
+  }
+  assert.ok(home.includes(image + '-480.webp'), image + ' is referenced by a responsive WebP source set');
+}
+assert.ok(home.includes('<picture>') && home.includes('ihotel-workspace-480.webp'), 'hero image uses a responsive WebP picture source');
+
 const sitemapIndex = read('sitemap.xml');
 assert.match(sitemapIndex, /<sitemapindex\b/, 'root sitemap is a sitemap index');
 for (const child of [
