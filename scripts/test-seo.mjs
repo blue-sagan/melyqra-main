@@ -52,6 +52,26 @@ const stylesheet = read('assets/css/style.css');
 assert.match(stylesheet, /--display:\s*ui-sans-serif/, 'display typography uses a system font stack');
 assert.doesNotMatch(stylesheet, /Space Grotesk|JetBrains Mono/, 'stylesheet does not depend on remotely hosted font families');
 
+const homeImage = home.match(/<img[^>]+ihotel-workspace\.jpg[^>]*>/i)?.[0] ?? '';
+assert.match(homeImage, /fetchpriority="high"/i, 'hero screenshot is prioritised for LCP');
+
+const fallbackWorkerSource = readFileSync(join(root, 'worker.js'), 'utf8');
+assert.doesNotMatch(fallbackWorkerSource, /fonts\.(?:googleapis|gstatic)\.com/i, 'Worker fallback pages do not reintroduce third-party font requests');
+const fallbackMatch = fallbackWorkerSource.match(/^const PAGES = (\{.*\});$/m);
+assert.ok(fallbackMatch, 'Worker fallback pages are generated as a JSON map');
+const fallbackPages = JSON.parse(fallbackMatch[1]);
+for (const [route, file] of [
+  ['/', 'index.html'],
+  ['/software-development', 'software-development.html'],
+  ['/ai-solutions', 'ai-solutions.html'],
+  ['/digital-solutions', 'digital-solutions.html'],
+  ['/mpesa-integration-kenya', 'mpesa-integration-kenya.html'],
+  ['/privacy', 'privacy.html'],
+  ['/terms', 'terms.html']
+]) {
+  assert.equal(fallbackPages[route], read(file), 'Worker fallback stays synchronized for ' + route);
+}
+
 const sitemapIndex = read('sitemap.xml');
 assert.match(sitemapIndex, /<sitemapindex\b/, 'root sitemap is a sitemap index');
 for (const child of [
