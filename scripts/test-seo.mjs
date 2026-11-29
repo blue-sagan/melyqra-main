@@ -10,6 +10,7 @@ const pages = [
   ['software-development.html', 'https://melyqratech.site/software-development'],
   ['ai-solutions.html', 'https://melyqratech.site/ai-solutions'],
   ['digital-solutions.html', 'https://melyqratech.site/digital-solutions'],
+  ['mpesa-integration-kenya.html', 'https://melyqratech.site/mpesa-integration-kenya'],
   ['privacy.html', 'https://melyqratech.site/privacy'],
   ['terms.html', 'https://melyqratech.site/terms']
 ];
@@ -27,7 +28,7 @@ const title = home.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
 const description = home.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
 assert.ok(title.length <= 60, 'homepage title is at most 60 characters');
 assert.ok(description.length <= 160, 'homepage description is at most 160 characters');
-for (const path of ['/software-development', '/ai-solutions', '/digital-solutions']) {
+for (const path of ['/software-development', '/ai-solutions', '/digital-solutions', '/mpesa-integration-kenya']) {
   assert.ok(home.includes('href="' + path + '"'), 'homepage links to ' + path);
 }
 assert.match(home, /"@type": "Organization"/, 'homepage includes organization structured data');
