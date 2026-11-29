@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = process.cwd();
+const dist = join(root, 'dist');
+const read = (file) => readFileSync(join(dist, file), 'utf8');
+const pages = [
+  ['index.html', 'https://melyqratech.site/'],
+  ['software-development.html', 'https://melyqratech.site/software-development'],
+  ['ai-solutions.html', 'https://melyqratech.site/ai-solutions'],
+  ['digital-solutions.html', 'https://melyqratech.site/digital-solutions'],
+  ['privacy.html', 'https://melyqratech.site/privacy'],
+  ['terms.html', 'https://melyqratech.site/terms']
+];
+
+assert.ok(existsSync(join(dist, 'index.html')), 'homepage is present in deploy output');
+for (const [file, canonical] of pages) {
+  const html = read(file);
+  assert.match(html, /<title>[^<]+<\/title>/i, file + ' has a title');
+  assert.match(html, /<meta name="description" content="[^"]+"/i, file + ' has a meta description');
+  assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), file + ' has the correct canonical');
+  assert.match(html, /<h1\b/i, file + ' has a primary heading');
+}
+const home = read('index.html');
+const title = home.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
+const description = home.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
+assert.ok(title.length <= 60, 'homepage title is at most 60 characters');
+assert.ok(description.length <= 160, 'homepage description is at most 160 characters');
+for (const path of ['/software-development', '/ai-solutions', '/digital-solutions']) {
+  assert.ok(home.includes('href="' + path + '"'), 'homepage links to ' + path);
+}
+assert.match(home, /"@type": "Organization"/, 'homepage includes organization structured data');
+assert.match(home, /"knowsAbout"/, 'organization schema describes the actual service areas');
+const sitemap = read('sitemap.xml');
+for (const [, canonical] of pages) {
+  assert.ok(sitemap.includes('<loc>' + canonical + '</loc>'), 'sitemap includes ' + canonical);
+}
+assert.ok(read('robots.txt').includes('https://melyqratech.site/sitemap.xml'), 'robots.txt declares the sitemap');
+assert.ok(existsSync(join(dist, 'assets/css/style.css')), 'site stylesheet is included');
+assert.ok(existsSync(join(dist, 'icons/icon-512.png')), 'site icon is included');
+console.log('SEO checks passed for all Melyqra Tech public pages.');
