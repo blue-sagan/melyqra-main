@@ -7,7 +7,7 @@ const output = join(root, 'dist');
 const publicFiles = [
   'index.html', 'software-development.html', 'ai-solutions.html',
   'digital-solutions.html', 'privacy.html', 'terms.html',
-  '404.html', 'robots.txt', 'sitemap.xml', 'manifest.webmanifest', 'sw.js'
+  '404.html', 'robots.txt', 'sitemap.xml', 'sitemap-main.xml', 'manifest.webmanifest', 'sw.js'
 ];
 const publicDirectories = ['assets', 'icons'];
 
