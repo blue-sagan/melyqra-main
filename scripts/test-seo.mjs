@@ -48,4 +48,10 @@ for (const [, canonical] of pages) {
 assert.ok(read('robots.txt').includes('https://melyqratech.site/sitemap.xml'), 'robots.txt declares the master sitemap');
 assert.ok(existsSync(join(dist, 'assets/css/style.css')), 'site stylesheet is included');
 assert.ok(existsSync(join(dist, 'icons/icon-512.png')), 'site icon is included');
-console.log('SEO checks passed for all Melyqra Tech public pages.');
+
+const workerSource = readFileSync(join(root, 'worker.js'), 'utf8');
+assert.ok(workerSource.includes('const assetPath = path === "/" ? "/index.html" : path + ".html";'), 'clean routes map to built HTML assets');
+assert.ok(workerSource.includes('const assetResponse = await env.ASSETS.fetch(assetRequest);'), 'Worker checks the current built asset before legacy page fallbacks');
+assert.ok(workerSource.includes('if (assetResponse.status !== 404) return assetResponse;'), 'Worker serves the built page whenever its asset exists');
+
+console.log('SEO checks passed for all Melyqra Tech public pages and Worker asset routing.');
