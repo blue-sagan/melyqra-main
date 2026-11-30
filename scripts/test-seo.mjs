@@ -141,3 +141,10 @@ assert.match(home, /class="ambient-scene"/, 'homepage includes a decorative ambi
 assert.match(stylesheet, /@keyframes\s+ambient-drift/, 'ambient background has a defined motion animation');
 assert.match(stylesheet, /\.ambient-scene[\s\S]*?pointer-events:\s*none/, 'ambient background never blocks page interaction');
 assert.match(stylesheet, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?ambient-drift/, 'ambient motion is disabled for reduced-motion preferences');
+
+assert.match(home, /class="savannah-sun"/, 'background includes an African golden-hour sun');
+assert.match(home, /class="savannah-acacia/, 'background includes acacia tree silhouettes');
+assert.match(home, /class="savannah-birds"/, 'background includes a decorative bird flight layer');
+assert.match(stylesheet, /@keyframes\\s+savannah-cloud-drift/, 'African sky includes slow drifting clouds');
+assert.match(stylesheet, /@keyframes\\s+savannah-bird-flight/, 'African sky includes subtle bird movement');
+assert.match(stylesheet, /prefers-reduced-motion:\\s*reduce[\\s\\S]*?savannah-bird-flight/, 'African scene respects reduced-motion preferences');
