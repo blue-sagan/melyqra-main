@@ -121,3 +121,7 @@ assert.match(home, /Explore our products/i, 'homepage retains its product discov
 assert.match(home, /https:\/\/wa\.me\/254747325843/, 'homepage retains the published WhatsApp contact');
 assert.match(home, /ihotel\.melyqratech\.site/, 'homepage retains the iHotel product destination');
 assert.match(home, /melyqra\.melyqratech\.site/, 'homepage retains the Melyqra product destination');
+
+const applicationScript = read('assets/js/app.js');
+assert.match(home, /id="contact-form"/, 'contact form keeps its in-page anchor');
+assert.match(applicationScript, /var form = \$\('#contact-form'\)/, 'contact form script binds to the published form id');
