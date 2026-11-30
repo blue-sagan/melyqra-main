@@ -1462,3 +1462,38 @@ body > main:not(:has(.hero)) a { color: #285de8; }
 @media (prefers-reduced-motion: reduce) {
   .hero-window, .product-card, .cap-card, .btn { transition: none !important; transform: none !important; }
 }
+
+
+/* Service-page headers do not use the homepage menu toggle; keep their compact
+   navigation visible rather than hiding it behind a control that is absent. */
+@media (max-width: 900px) {
+  .head-right:not(:has(.nav-toggle)) .nav {
+    position: static;
+    inset: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    backdrop-filter: none;
+  }
+  .head-right:not(:has(.nav-toggle)) .nav-links {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(4px, 1.3vw, 12px);
+  }
+  .head-right:not(:has(.nav-toggle)) .nav-links a {
+    padding: 8px 4px;
+    font-size: clamp(.68rem, 1.6vw, .82rem);
+    white-space: nowrap;
+  }
+  .head-right:not(:has(.nav-toggle)) .nav-cta { display: none; }
+}
+@media (max-width: 380px) {
+  .head-right:not(:has(.nav-toggle)) .nav-links { gap: 2px; }
+  .head-right:not(:has(.nav-toggle)) .nav-links a { font-size: .64rem; }
+}
