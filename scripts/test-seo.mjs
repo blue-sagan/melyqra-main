@@ -137,7 +137,7 @@ assert.match(read('sw.js'), /melyqratech-shell-v5/, 'service worker cache is ver
 
 
 // Animated ambient background regression checks.
-assert.match(home, /class="ambient-scene"/, 'homepage includes a decorative ambient background layer');
+assert.match(home, /class="ambient-scene/, 'homepage includes a decorative ambient background layer');
 assert.match(stylesheet, /@keyframes\s+ambient-drift/, 'ambient background has a defined motion animation');
 assert.match(stylesheet, /\.ambient-scene[\s\S]*?pointer-events:\s*none/, 'ambient background never blocks page interaction');
 assert.match(stylesheet, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?ambient-drift/, 'ambient motion is disabled for reduced-motion preferences');
