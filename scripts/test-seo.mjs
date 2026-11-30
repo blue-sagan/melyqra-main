@@ -133,3 +133,11 @@ const manifest = JSON.parse(read('manifest.webmanifest'));
 assert.equal(manifest.theme_color, '#121c2a', 'PWA theme follows the redesigned dark navigation');
 assert.equal(manifest.background_color, '#f7f7f4', 'PWA launch canvas follows the redesigned light site');
 assert.match(read('sw.js'), /melyqratech-shell-v3/, 'service worker cache is versioned for the redesigned assets');
+
+
+
+// Animated ambient background regression checks.
+assert.match(home, /class="ambient-scene"/, 'homepage includes a decorative ambient background layer');
+assert.match(stylesheet, /@keyframes\s+ambient-drift/, 'ambient background has a defined motion animation');
+assert.match(stylesheet, /\.ambient-scene[\s\S]*?pointer-events:\s*none/, 'ambient background never blocks page interaction');
+assert.match(stylesheet, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?ambient-drift/, 'ambient motion is disabled for reduced-motion preferences');
