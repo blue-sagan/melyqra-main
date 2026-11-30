@@ -125,3 +125,6 @@ assert.match(home, /melyqra\.melyqratech\.site/, 'homepage retains the Melyqra p
 const applicationScript = read('assets/js/app.js');
 assert.match(home, /id="contact-form"/, 'contact form keeps its in-page anchor');
 assert.match(applicationScript, /var form = \$\('#contact-form'\)/, 'contact form script binds to the published form id');
+
+assert.match(home, /id="whatsappBriefLink"/, 'contact success state exposes a WhatsApp brief link');
+assert.match(applicationScript, /whatsappBriefLink[\s\S]*?encodeURIComponent/, 'contact submission prepares the project brief for WhatsApp');
