@@ -147,4 +147,4 @@ assert.match(home, /class="savannah-acacia/, 'background includes acacia tree si
 assert.match(home, /class="savannah-birds"/, 'background includes a decorative bird flight layer');
 assert.match(stylesheet, /@keyframes\s+savannah-cloud-drift/, 'African sky includes slow drifting clouds');
 assert.match(stylesheet, /@keyframes\s+savannah-bird-flight/, 'African sky includes subtle bird movement');
-assert.match(stylesheet, /prefers-reduced-motion:\s*reduce[\s\\S]*?savannah-bird-flight/, 'African scene respects reduced-motion preferences');
+assert.ok(stylesheet.includes('@media (prefers-reduced-motion:reduce)') && stylesheet.includes('.savannah-sun,.savannah-cloud,.savannah-birds { animation:none !important; }'), 'African scene respects reduced-motion preferences');
