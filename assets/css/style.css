@@ -1497,3 +1497,18 @@ body > main:not(:has(.hero)) a { color: #285de8; }
   .head-right:not(:has(.nav-toggle)) .nav-links { gap: 2px; }
   .head-right:not(:has(.nav-toggle)) .nav-links a { font-size: .64rem; }
 }
+
+
+/* Living ambient background — slow, low-cost CSS motion behind every page. */
+body { isolation:isolate; }
+.ambient-scene { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; contain:strict; background:radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.16), transparent 68%), linear-gradient(135deg, rgba(229,237,255,.22), rgba(247,247,244,0) 48%); }
+.ambient-scene::before { content:""; position:absolute; inset:-30%; opacity:.22; background-image:linear-gradient(rgba(40,93,232,.09) 1px, transparent 1px),linear-gradient(90deg, rgba(40,93,232,.09) 1px, transparent 1px); background-size:62px 62px; mask-image:radial-gradient(ellipse at center, #000 8%, transparent 72%); }
+.ambient-orb { position:absolute; display:block; width:clamp(260px,42vw,680px); aspect-ratio:1; border-radius:50%; filter:blur(clamp(55px,8vw,120px)); opacity:.4; will-change:transform; transform:translate3d(0,0,0); }
+.ambient-orb--blue { top:-24%; left:-12%; background:radial-gradient(circle, rgba(62,111,255,.7), rgba(62,111,255,0) 68%); animation:ambient-drift 28s ease-in-out infinite alternate; }
+.ambient-orb--cyan { top:16%; right:-18%; width:clamp(300px,48vw,760px); background:radial-gradient(circle, rgba(25,190,201,.54), rgba(25,190,201,0) 68%); animation:ambient-drift 34s ease-in-out -8s infinite alternate-reverse; }
+.ambient-orb--violet { bottom:-38%; left:24%; width:clamp(320px,50vw,780px); background:radial-gradient(circle, rgba(135,102,255,.42), rgba(135,102,255,0) 68%); animation:ambient-drift 38s ease-in-out -13s infinite alternate; }
+@keyframes ambient-drift { 0% { transform:translate3d(-3%,-2%,0) scale(.92); } 50% { transform:translate3d(5%,4%,0) scale(1.08); } 100% { transform:translate3d(-2%,6%,0) scale(1); } }
+.section:nth-of-type(even) { background:rgba(240,241,237,.72); }
+.hero { background:radial-gradient(ellipse at 78% 28%, rgba(55,126,255,.12), transparent 48%),radial-gradient(ellipse at 14% 82%, rgba(20,178,187,.10), transparent 42%); }
+@media (max-width:640px) { .ambient-orb { opacity:.24; filter:blur(54px); } .ambient-scene::before { background-size:46px 46px; opacity:.14; } }
+@media (prefers-reduced-motion:reduce) { .ambient-scene *, .ambient-scene::before, .ambient-scene::after { animation:none !important; transition:none !important; } .ambient-orb { transform:none !important; } }
