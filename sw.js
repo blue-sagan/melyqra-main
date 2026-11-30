@@ -7,7 +7,7 @@
  * - same-origin static assets: stale while revalidate
  * - web fonts: cache first, they rarely change
  */
-const CACHE = 'melyqratech-shell-v4';
+const CACHE = 'melyqratech-shell-v5';
 const PRECACHE = [
   './',
   './index.html',

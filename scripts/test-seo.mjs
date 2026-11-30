@@ -132,12 +132,19 @@ assert.match(applicationScript, /whatsappBriefLink[\s\S]*?encodeURIComponent/, '
 const manifest = JSON.parse(read('manifest.webmanifest'));
 assert.equal(manifest.theme_color, '#121c2a', 'PWA theme follows the redesigned dark navigation');
 assert.equal(manifest.background_color, '#f7f7f4', 'PWA launch canvas follows the redesigned light site');
-assert.match(read('sw.js'), /melyqratech-shell-v4/, 'service worker cache is versioned for the redesigned assets');
+assert.match(read('sw.js'), /melyqratech-shell-v5/, 'service worker cache is versioned for the redesigned assets');
 
 
 
 // Animated ambient background regression checks.
-assert.match(home, /class="ambient-scene"/, 'homepage includes a decorative ambient background layer');
+assert.match(home, /class="ambient-scene/, 'homepage includes a decorative ambient background layer');
 assert.match(stylesheet, /@keyframes\s+ambient-drift/, 'ambient background has a defined motion animation');
 assert.match(stylesheet, /\.ambient-scene[\s\S]*?pointer-events:\s*none/, 'ambient background never blocks page interaction');
 assert.match(stylesheet, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?ambient-drift/, 'ambient motion is disabled for reduced-motion preferences');
+
+assert.match(home, /class="savannah-sun"/, 'background includes an African golden-hour sun');
+assert.match(home, /class="savannah-acacia/, 'background includes acacia tree silhouettes');
+assert.match(home, /class="savannah-birds"/, 'background includes a decorative bird flight layer');
+assert.match(stylesheet, /@keyframes\s+savannah-cloud-drift/, 'African sky includes slow drifting clouds');
+assert.match(stylesheet, /@keyframes\s+savannah-bird-flight/, 'African sky includes subtle bird movement');
+assert.ok(stylesheet.includes('@media (prefers-reduced-motion:reduce)') && stylesheet.includes('.savannah-sun,.savannah-cloud,.savannah-birds { animation:none !important; }'), 'African scene respects reduced-motion preferences');
