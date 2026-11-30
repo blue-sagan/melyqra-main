@@ -108,3 +108,16 @@ assert.ok(workerSource.includes('if (path === "/index.html") return Response.red
 const workerConfig = JSON.parse(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'));
 assert.equal(workerConfig.assets.html_handling, 'none', 'asset HTML handling must not redirect internal .html fetches back to clean routes');
 console.log('SEO checks passed for all Melyqra Tech public pages and Worker asset routing.');
+
+
+// Premium studio redesign regression checks.
+assert.match(stylesheet, /--bg:\s*#f7f7f4/i, 'premium palette uses a warm editorial canvas');
+assert.match(stylesheet, /--text:\s*#17212b/i, 'premium palette uses deep ink typography');
+assert.match(stylesheet, /\.site-head\.scrolled[\s\S]*?background/i, 'navigation has a readable scrolled state');
+assert.match(stylesheet, /@media\s*\(max-width:\s*640px\)/, 'premium layout retains a dedicated mobile breakpoint');
+assert.match(stylesheet, /:focus-visible/, 'interactive elements expose a visible keyboard focus state');
+assert.match(home, /Independent technology studio/i, 'homepage retains its independent studio positioning');
+assert.match(home, /Explore our products/i, 'homepage retains its product discovery call to action');
+assert.match(home, /https:\/\/wa\.me\/254747325843/, 'homepage retains the published WhatsApp contact');
+assert.match(home, /ihotel\.melyqratech\.site/, 'homepage retains the iHotel product destination');
+assert.match(home, /melyqra\.melyqratech\.site/, 'homepage retains the Melyqra product destination');
