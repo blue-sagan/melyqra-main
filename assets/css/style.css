@@ -1512,3 +1512,111 @@ body { isolation:isolate; }
 .hero { background:radial-gradient(ellipse at 78% 28%, rgba(55,126,255,.12), transparent 48%),radial-gradient(ellipse at 14% 82%, rgba(20,178,187,.10), transparent 42%); }
 @media (max-width:640px) { .ambient-orb { opacity:.24; filter:blur(54px); } .ambient-scene::before { background-size:46px 46px; opacity:.14; } }
 @media (prefers-reduced-motion:reduce) { .ambient-scene *, .ambient-scene::before, .ambient-scene::after { animation:none !important; transition:none !important; } .ambient-orb { transform:none !important; } }
+
+
+/* African golden-hour savannah: animated sky, acacia silhouettes and grassland. */
+.ambient-scene.savannah-scene {
+  background:
+    linear-gradient(180deg, #b8d1dc 0%, #e9c5a0 46%, #edb477 68%, #b87b48 100%);
+}
+.savannah-sun {
+  position:absolute; width:clamp(100px,13vw,190px); aspect-ratio:1; border-radius:50%;
+  top:13%; right:19%;
+  background:radial-gradient(circle at 45% 42%, #fff4cf 0%, #ffe1a1 48%, rgba(255,195,111,.1) 72%);
+  box-shadow:0 0 70px 24px rgba(255,205,130,.34);
+  animation:savannah-sun-glow 9s ease-in-out infinite alternate;
+}
+.savannah-cloud {
+  position:absolute; display:block; width:clamp(100px,15vw,210px); height:34px;
+  border-radius:50%; background:rgba(255,247,226,.48); filter:blur(9px);
+  animation:savannah-cloud-drift 54s linear infinite;
+}
+.savannah-cloud::before,.savannah-cloud::after {
+  content:""; position:absolute; border-radius:50%; background:inherit;
+}
+.savannah-cloud::before { width:58%; height:170%; left:18%; top:-55%; }
+.savannah-cloud::after { width:48%; height:140%; right:8%; top:-30%; }
+.savannah-cloud--one { top:18%; left:-20%; }
+.savannah-cloud--two { top:30%; left:35%; opacity:.55; transform:scale(.68); animation-duration:72s; animation-delay:-28s; }
+.savannah-birds {
+  position:absolute; top:27%; left:-8%; width:70px; height:30px;
+  animation:savannah-bird-flight 38s linear infinite;
+}
+.savannah-birds i {
+  position:absolute; width:15px; height:7px; border-top:2px solid rgba(54,58,49,.68);
+  border-radius:50%; transform:rotate(-12deg);
+}
+.savannah-birds i::after {
+  content:""; position:absolute; width:15px; height:7px; left:11px; top:-2px;
+  border-top:2px solid rgba(54,58,49,.68); border-radius:50%; transform:rotate(24deg);
+}
+.savannah-birds i:nth-child(2) { left:26px; top:12px; transform:scale(.7) rotate(-8deg); }
+.savannah-birds i:nth-child(3) { left:48px; top:3px; transform:scale(.55) rotate(-16deg); }
+.savannah-ridge {
+  position:absolute; left:-4%; width:110%; bottom:12%; display:block;
+  clip-path:polygon(0 58%, 12% 30%, 24% 52%, 39% 16%, 53% 55%, 68% 28%, 81% 50%, 92% 23%, 100% 49%, 100% 100%, 0 100%);
+}
+.savannah-ridge--far { height:37%; background:linear-gradient(180deg,#9c8067,#806b57); opacity:.55; }
+.savannah-ridge--near {
+  bottom:7%; height:31%; opacity:.82;
+  background:linear-gradient(180deg,#77664e,#4e5740);
+  clip-path:polygon(0 56%, 14% 40%, 27% 62%, 42% 31%, 59% 56%, 76% 35%, 88% 58%, 100% 43%, 100% 100%, 0 100%);
+}
+.savannah-acacia {
+  position:absolute; bottom:8%; width:clamp(100px,13vw,190px); height:clamp(170px,26vh,300px);
+  opacity:.9;
+}
+.savannah-acacia--left { left:3%; transform:scale(1.08); }
+.savannah-acacia--right { right:5%; transform:scale(.72); transform-origin:bottom right; opacity:.76; }
+.savannah-acacia::before {
+  content:""; position:absolute; left:4%; top:0; width:94%; height:42%;
+  background:
+    radial-gradient(ellipse at 50% 64%,#354331 0 19%,transparent 20%),
+    radial-gradient(ellipse at 22% 53%,#3c4a34 0 26%,transparent 27%),
+    radial-gradient(ellipse at 76% 50%,#35432f 0 27%,transparent 28%),
+    radial-gradient(ellipse at 49% 32%,#46543a 0 30%,transparent 31%);
+  filter:drop-shadow(0 5px 2px rgba(40,43,32,.12));
+}
+.savannah-acacia::after {
+  content:""; position:absolute; left:47%; top:29%; width:9%; height:72%;
+  background:linear-gradient(90deg,#3c382b,#64513a 50%,#302f25);
+  clip-path:polygon(42% 0,60% 0,58% 37%,100% 55%,92% 60%,57% 49%,62% 100%,38% 100%,42% 48%,0 62%,0 54%,43% 36%);
+}
+.savannah-grass {
+  position:absolute; left:-3%; bottom:0; width:106%; height:18%;
+  background:
+    repeating-linear-gradient(78deg,transparent 0 18px,rgba(43,52,34,.32) 19px 21px,transparent 22px 34px),
+    linear-gradient(180deg,rgba(93,83,47,.1),#454632 90%);
+  clip-path:polygon(0 20%,4% 34%,8% 16%,12% 29%,17% 9%,22% 27%,27% 12%,33% 30%,39% 10%,44% 25%,50% 8%,57% 29%,63% 12%,68% 27%,74% 8%,80% 28%,86% 13%,92% 31%,97% 12%,100% 24%,100% 100%,0 100%);
+}
+@keyframes savannah-cloud-drift {
+  from { translate:-8vw 0; }
+  to { translate:115vw 8px; }
+}
+@keyframes savannah-bird-flight {
+  0% { transform:translate3d(0,0,0) scale(.8); }
+  50% { transform:translate3d(52vw,-13px,0) scale(1); }
+  100% { transform:translate3d(112vw,5px,0) scale(.7); }
+}
+@keyframes savannah-sun-glow {
+  from { opacity:.88; transform:scale(.98); }
+  to { opacity:1; transform:scale(1.035); }
+}
+/* Allow the scene to show through without sacrificing text contrast. */
+.section:nth-of-type(even), body > main:not(:has(.hero)) .section {
+  background:rgba(247,247,244,.72) !important;
+}
+.hero {
+  background:linear-gradient(110deg,rgba(248,248,245,.72),rgba(248,248,245,.24)) !important;
+}
+.err-page { background:rgba(247,247,244,.74); }
+@media (max-width:640px) {
+  .savannah-sun { top:12%; right:12%; width:100px; }
+  .savannah-acacia--left { left:-5%; transform:scale(.72); transform-origin:bottom left; }
+  .savannah-acacia--right { right:-8%; transform:scale(.52); }
+  .savannah-grass { height:14%; }
+  .savannah-birds { top:24%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .savannah-sun,.savannah-cloud,.savannah-birds { animation:none !important; }
+}
