@@ -218,7 +218,7 @@
 
   /* ---- contact form ---- */
   (function () {
-    var form = $('#contactForm');
+    var form = $('#contact-form');
     if (!form) return;
     var success = $('#formSuccess');
 
@@ -260,8 +260,20 @@
       }
 
       var name = (form.querySelector('[name="name"]') || {}).value || 'there';
+      var email = (form.querySelector('[name="email"]') || {}).value || '';
       var interest = (form.querySelector('[name="interest"]') || {}).value || '';
       var message = (form.querySelector('[name="message"]') || {}).value || '';
+      var whatsappLink = $('#whatsappBriefLink');
+      if (whatsappLink) {
+        var brief = [
+          'Hello MelyqraTech, I would like to discuss a project.',
+          'Name: ' + name,
+          'Email: ' + email,
+          'Service: ' + interest,
+          'Project brief: ' + message
+        ].join('\n');
+        whatsappLink.href = 'https://wa.me/254747325843?text=' + encodeURIComponent(brief);
+      }
 
       form.style.display = 'none';
       if (success) {
