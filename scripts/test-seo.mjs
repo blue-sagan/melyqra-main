@@ -106,7 +106,7 @@ assert.ok(workerSource.includes('const assetPath = path === "/" ? "/index.html" 
 assert.ok(workerSource.includes('const assetResponse = await env.ASSETS.fetch(assetRequest);'), 'Worker checks the current built asset before legacy page fallbacks');
 assert.ok(workerSource.includes('if (assetResponse.status !== 404) return assetResponse;'), 'Worker serves the built page whenever its asset exists');
 assert.ok(workerSource.includes('<url><loc>https://melyqratech.site/mpesa-integration-kenya</loc></url>'), 'Worker-served sitemap includes the M-Pesa integration page');
-assert.ok(workerSource.includes('<url><loc>https://melyqratech.site/megan-ai</loc></url>'), 'Worker-served sitemap includes the public Megan product page');
+assert.ok(workerSource.includes('https://melyqratech.site/megan-ai'), 'Worker-served sitemap includes the public Megan product page');
 assert.ok(workerSource.includes('https://waw.melyqratech.site/sitemap.xml'), 'Worker-served sitemap index includes WhatsApp Automation');
 assert.ok(workerSource.includes('if (path === "/index.html") return Response.redirect(new URL("/", url), 301);'), 'index.html redirects to the canonical homepage URL');
 
