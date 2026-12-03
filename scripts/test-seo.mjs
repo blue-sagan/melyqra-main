@@ -9,6 +9,7 @@ const pages = [
   ['index.html', 'https://melyqratech.site/'],
   ['software-development.html', 'https://melyqratech.site/software-development'],
   ['ai-solutions.html', 'https://melyqratech.site/ai-solutions'],
+  ['megan-ai.html', 'https://melyqratech.site/megan-ai'],
   ['digital-solutions.html', 'https://melyqratech.site/digital-solutions'],
   ['mpesa-integration-kenya.html', 'https://melyqratech.site/mpesa-integration-kenya'],
   ['privacy.html', 'https://melyqratech.site/privacy'],
@@ -30,7 +31,7 @@ const title = home.match(/<title>([^<]+)<\/title>/i)?.[1] ?? '';
 const description = home.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? '';
 assert.ok(title.length <= 60, 'homepage title is at most 60 characters');
 assert.ok(description.length <= 160, 'homepage description is at most 160 characters');
-for (const path of ['/software-development', '/ai-solutions', '/digital-solutions', '/mpesa-integration-kenya']) {
+for (const path of ['/software-development', '/ai-solutions', '/megan-ai', '/digital-solutions', '/mpesa-integration-kenya']) {
   assert.ok(home.includes('href="' + path + '"'), 'homepage links to ' + path);
 }
 assert.match(home, /"@type": "Organization"/, 'homepage includes organization structured data');
@@ -64,6 +65,7 @@ for (const [route, file] of [
   ['/', 'index.html'],
   ['/software-development', 'software-development.html'],
   ['/ai-solutions', 'ai-solutions.html'],
+  ['/megan-ai', 'megan-ai.html'],
   ['/digital-solutions', 'digital-solutions.html'],
   ['/mpesa-integration-kenya', 'mpesa-integration-kenya.html'],
   ['/privacy', 'privacy.html'],
@@ -85,7 +87,8 @@ assert.match(sitemapIndex, /<sitemapindex\b/, 'root sitemap is a sitemap index')
 for (const child of [
   'https://melyqratech.site/sitemap-main.xml',
   'https://melyqra.melyqratech.site/sitemap.xml',
-  'https://ihotel.melyqratech.site/sitemap.xml'
+  'https://ihotel.melyqratech.site/sitemap.xml',
+  'https://waw.melyqratech.site/sitemap.xml'
 ]) {
   assert.ok(sitemapIndex.includes('<loc>' + child + '</loc>'), 'sitemap index includes ' + child);
 }
@@ -103,6 +106,8 @@ assert.ok(workerSource.includes('const assetPath = path === "/" ? "/index.html" 
 assert.ok(workerSource.includes('const assetResponse = await env.ASSETS.fetch(assetRequest);'), 'Worker checks the current built asset before legacy page fallbacks');
 assert.ok(workerSource.includes('if (assetResponse.status !== 404) return assetResponse;'), 'Worker serves the built page whenever its asset exists');
 assert.ok(workerSource.includes('<url><loc>https://melyqratech.site/mpesa-integration-kenya</loc></url>'), 'Worker-served sitemap includes the M-Pesa integration page');
+assert.ok(workerSource.includes('<url><loc>https://melyqratech.site/megan-ai</loc></url>'), 'Worker-served sitemap includes the public Megan product page');
+assert.ok(workerSource.includes('https://waw.melyqratech.site/sitemap.xml'), 'Worker-served sitemap index includes WhatsApp Automation');
 assert.ok(workerSource.includes('if (path === "/index.html") return Response.redirect(new URL("/", url), 301);'), 'index.html redirects to the canonical homepage URL');
 
 const workerConfig = JSON.parse(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'));
@@ -121,6 +126,10 @@ assert.match(home, /Explore our products/i, 'homepage retains its product discov
 assert.match(home, /https:\/\/wa\.me\/254747325843/, 'homepage retains the published WhatsApp contact');
 assert.match(home, /ihotel\.melyqratech\.site/, 'homepage retains the iHotel product destination');
 assert.match(home, /melyqra\.melyqratech\.site/, 'homepage retains the Melyqra product destination');
+assert.match(home, /waw\.melyqratech\.site/, 'homepage links to the deployed WhatsApp workspace');
+assert.match(home, /href="\/megan-ai"/, 'homepage links to the public Megan product page');
+assert.match(read('megan-ai.html'), /Cloudflare Access/, 'Megan public page explains the protected workspace boundary');
+assert.match(read('megan-ai.html'), /Gmail, Google Calendar and other external service connections are not currently enabled/, 'Megan page does not overstate integrations');
 
 const applicationScript = read('assets/js/app.js');
 assert.match(home, /id="contact-form"/, 'contact form keeps its in-page anchor');
