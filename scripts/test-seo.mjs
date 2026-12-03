@@ -127,6 +127,7 @@ assert.match(home, /https:\/\/wa\.me\/254747325843/, 'homepage retains the publi
 assert.match(home, /ihotel\.melyqratech\.site/, 'homepage retains the iHotel product destination');
 assert.match(home, /melyqra\.melyqratech\.site/, 'homepage retains the Melyqra product destination');
 assert.match(home, /waw\.melyqratech\.site/, 'homepage links to the deployed WhatsApp workspace');
+assert.doesNotMatch(home, /WhatsApp Automation · In development/, 'homepage does not label the deployed WhatsApp workspace as unreleased');
 assert.match(home, /href="\/megan-ai"/, 'homepage links to the public Megan product page');
 assert.match(read('megan-ai.html'), /Cloudflare Access/, 'Megan public page explains the protected workspace boundary');
 assert.match(read('megan-ai.html'), /Gmail, Google Calendar and other external service connections are not currently enabled/, 'Megan page does not overstate integrations');
