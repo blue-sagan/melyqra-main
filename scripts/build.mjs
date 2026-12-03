@@ -6,7 +6,7 @@ import sharp from 'sharp';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = join(root, 'dist');
 const publicFiles = [
-  'index.html', 'software-development.html', 'ai-solutions.html',
+  'index.html', 'software-development.html', 'ai-solutions.html', 'megan-ai.html',
   'digital-solutions.html', 'mpesa-integration-kenya.html', 'privacy.html', 'terms.html',
   '404.html', 'robots.txt', 'b050eaf5099644ee98df14fa194bca04.txt', 'sitemap.xml', 'sitemap-main.xml', 'manifest.webmanifest', 'sw.js'
 ];
@@ -48,6 +48,7 @@ const fallbackFiles = {
   '/': 'index.html',
   '/software-development': 'software-development.html',
   '/ai-solutions': 'ai-solutions.html',
+  '/megan-ai': 'megan-ai.html',
   '/digital-solutions': 'digital-solutions.html',
   '/mpesa-integration-kenya': 'mpesa-integration-kenya.html',
   '/privacy': 'privacy.html',
