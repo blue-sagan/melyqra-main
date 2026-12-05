@@ -158,3 +158,12 @@ assert.match(home, /class="savannah-birds"/, 'background includes a decorative b
 assert.match(stylesheet, /@keyframes\s+savannah-cloud-drift/, 'African sky includes slow drifting clouds');
 assert.match(stylesheet, /@keyframes\s+savannah-bird-flight/, 'African sky includes subtle bird movement');
 assert.ok(stylesheet.includes('@media (prefers-reduced-motion:reduce)') && stylesheet.includes('.savannah-sun,.savannah-cloud,.savannah-birds { animation:none !important; }'), 'African scene respects reduced-motion preferences');
+
+
+// BIMI asset regression checks.
+const bimiLogo = read('icons/bimi-logo.svg');
+assert.ok(existsSync(join(dist, 'icons/bimi-logo.svg')), 'BIMI logo is included in deploy output');
+assert.match(bimiLogo, /<svg[^>]*version="1\.2"[^>]*baseProfile="tiny-ps"/i, 'BIMI logo declares SVG Tiny PS 1.2');
+assert.match(bimiLogo, /<title>Melyqra Tech<\/title>/, 'BIMI logo has an accessible brand title');
+assert.doesNotMatch(bimiLogo, /<script|<image|<foreignObject|<linearGradient|<filter|href=/i, 'BIMI logo contains no scripts, embedded images, external links or unsupported effects');
+assert.ok(Buffer.byteLength(bimiLogo, 'utf8') < 32768, 'BIMI logo is smaller than 32 KB');
