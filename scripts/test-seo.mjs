@@ -86,6 +86,7 @@ const sitemapIndex = read('sitemap.xml');
 assert.match(sitemapIndex, /<sitemapindex\b/, 'root sitemap is a sitemap index');
 for (const child of [
   'https://melyqratech.site/sitemap-main.xml',
+  'https://megan.melyqratech.site/sitemap.xml',
   'https://melyqra.melyqratech.site/sitemap.xml',
   'https://ihotel.melyqratech.site/sitemap.xml',
   'https://waw.melyqratech.site/sitemap.xml'
