@@ -36,28 +36,31 @@ const products = [
     description: "Hotel and restaurant operations in one workspace, including room workflows, staff tools, QR menus and stock visibility.",
     href: "https://ihotel.melyqratech.site/",
     action: "Explore iHotel",
-    accent: "bg-[#e7efe6]",
-    mark: "IH",
+    screenshot: "/project-screenshots/ihotel-guest-menu.png",
+    screenshotAlt: "iHotel guest menu screen for Table A1, showing demonstration dishes and prices.",
+    screenshotCaption: "Guest menu · demonstration data",
   },
   {
     index: "02 / PERSONAL AI",
     name: "Megan AI",
-    status: "Live workspace",
+    status: "Protected workspace",
     description: "A personal AI assistant designed to help research, prepare work and coordinate connected workflows with user control.",
     href: "https://megan.melyqratech.site/",
     action: "Meet Megan",
-    accent: "bg-[#e9edf4]",
-    mark: "MG",
+    screenshot: null,
+    previewTitle: "Protected workspace",
+    previewText: "Open Megan AI to sign in and view the live application.",
   },
   {
     index: "03 / CUSTOMER OPERATIONS",
     name: "MCRM",
-    status: "Live workspace",
+    status: "Protected workspace",
     description: "A customer messaging and relationship workspace for managing conversations, contacts, team handovers and follow-ups.",
     href: "https://mcrm.melyqratech.site/",
     action: "Explore MCRM",
-    accent: "bg-[#f2eadf]",
-    mark: "MC",
+    screenshot: null,
+    previewTitle: "Protected workspace",
+    previewText: "Open MCRM to sign in and view the live application.",
   },
 ];
 
@@ -110,58 +113,24 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[570px]">
-              <div className="absolute -left-5 top-12 z-10 hidden border border-[#cdd8c8] bg-white/95 px-4 py-3 shadow-sm sm:block">
-                <p className="text-[9px] font-bold uppercase tracking-[.16em] text-muted">Engineering focus</p>
-                <p className="mt-1 text-sm font-bold text-forest">Useful by design.</p>
+            <div className="relative mx-auto w-full max-w-[570px] border border-white/25 bg-[#0b211a]/70 p-6 text-white shadow-[0_30px_80px_rgba(0,0,0,.24)] backdrop-blur-sm sm:p-8">
+              <div className="flex items-center justify-between border-b border-white/20 pb-5">
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-lime">What we build</p>
+                <span className="text-[10px] font-semibold tracking-[.14em] text-white/55">01 — 03</span>
               </div>
-              <div className="relative overflow-hidden border border-[#cfd7ce] bg-white p-3 shadow-[0_30px_80px_rgba(23,34,30,.12)]">
-                <div className="flex items-center justify-between border-b border-line px-2 pb-3 pt-1">
-                  <div className="flex items-center gap-2">
-                    <span className="flex gap-1"><i className="h-2 w-2 rounded-full bg-[#e6a28e]" /><i className="h-2 w-2 rounded-full bg-[#e9ca79]" /><i className="h-2 w-2 rounded-full bg-[#9bbd8d]" /></span>
-                    <span className="ml-2 text-[10px] font-semibold tracking-wide text-muted">PRODUCT OPERATIONS / OVERVIEW</span>
+              <div className="mt-3">
+                {[
+                  ["01", "Software that fits the work", "Digital platforms and business systems built around real operations."],
+                  ["02", "AI that assists people", "Useful assistants, automation and computer vision."],
+                  ["03", "Products made to evolve", "Reliable interfaces, integrations and cloud applications."],
+                ].map(([number, title, description]) => (
+                  <div key={number} className="grid gap-3 border-b border-white/15 py-5 sm:grid-cols-[42px_1fr]">
+                    <span className="pt-1 text-[10px] font-bold tracking-widest text-lime">{number}</span>
+                    <div><p className="text-lg font-semibold tracking-tight">{title}</p><p className="mt-2 max-w-[390px] text-sm leading-6 text-white/65">{description}</p></div>
                   </div>
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-forest">Live preview</span>
-                </div>
-                <div className="grid grid-cols-[118px_1fr] gap-3 pt-3">
-                  <div className="hidden min-h-[330px] flex-col gap-4 bg-[#173e32] p-3 text-white sm:flex">
-                    <span className="mb-3 text-[10px] font-bold tracking-widest text-lime">MELYQRA</span>
-                    {["Overview", "Products", "Workflows", "Insights", "Settings"].map((item, i) => (
-                      <span key={item} className={"rounded px-2 py-2 text-[9px] " + (i === 0 ? "bg-white/15 text-white" : "text-white/60")}>{item}</span>
-                    ))}
-                    <span className="mt-auto text-[8px] text-white/50">ENGINEERED IN KENYA</span>
-                  </div>
-                  <div className="min-h-[330px] p-2 sm:p-3">
-                    <div className="flex items-center justify-between">
-                      <div><p className="text-[9px] text-muted">PRODUCT PORTFOLIO / OVERVIEW</p><p className="mt-1 text-sm font-bold text-ink">Your digital ecosystem</p></div>
-                      <span className="rounded-full bg-[#edf3e9] px-2 py-1 text-[8px] font-bold text-forest">● Connected</span>
-                    </div>
-                    <div className="mt-5 grid grid-cols-2 gap-2">
-                      <div className="border border-line p-3"><p className="text-[8px] uppercase tracking-wider text-muted">Products</p><p className="mt-2 text-2xl font-semibold tracking-tight text-ink">04</p><p className="mt-1 text-[8px] text-muted">Across key workflows</p></div>
-                      <div className="border border-line p-3"><p className="text-[8px] uppercase tracking-wider text-muted">Focus</p><p className="mt-2 text-2xl font-semibold tracking-tight text-ink">AI+</p><p className="mt-1 text-[8px] text-muted">Software & automation</p></div>
-                    </div>
-                    <div className="mt-3 border border-line p-3">
-                      <div className="flex items-center justify-between"><p className="text-[9px] font-bold text-ink">Product portfolio</p><p className="text-[8px] text-muted">ECOSYSTEM</p></div>
-                      {[
-                        ["iHotel", "Hospitality", "bg-[#d2f36b]"],
-                        ["Megan AI", "Personal assistant", "bg-[#9bb7d9]"],
-                        ["MCRM", "Customer operations", "bg-[#d8b68b]"],
-                        ["SmartPremises AI", "Security analytics", "bg-[#b7c7b2]"],
-                      ].map(([name, category, color]) => (
-                        <div key={name} className="mt-3 flex items-center gap-3 border-t border-[#edf0eb] pt-3">
-                          <span className={"h-7 w-7 rounded-sm " + color} />
-                          <span className="min-w-0 flex-1"><span className="block text-[10px] font-bold text-ink">{name}</span><span className="mt-0.5 block text-[8px] text-muted">{category}</span></span>
-                          <span className="text-[8px] font-semibold text-[#63815c]">●</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
-              <div className="absolute -bottom-6 -right-3 border border-[#d2dccd] bg-lime px-4 py-3 shadow-sm sm:-right-7">
-                <p className="text-[9px] font-bold uppercase tracking-[.13em] text-forest">Our principle</p>
-                <p className="mt-1 text-sm font-bold text-forest">Technology with purpose.</p>
-              </div>
+              <p className="mt-5 text-[10px] font-semibold uppercase tracking-[.14em] text-white/55">Designed and engineered in Nairobi, Kenya</p>
             </div>
           </div>
         </section>
@@ -193,12 +162,35 @@ export default function HomePage() {
             </div>
             <div className="mt-12 grid gap-4 lg:grid-cols-3">
               {products.map((product) => (
-                <article key={product.name} className="product-card flex flex-col border border-[#d1d8ce] bg-[#f8f8f4] p-5 sm:p-6">
-                  <div className={"flex min-h-[172px] items-end justify-between p-5 " + product.accent}>
-                    <span className="text-[9px] font-bold tracking-[.16em] text-[#4d6356]">{product.index}</span>
-                    <span className="text-5xl font-black tracking-[-.09em] text-[#173e32]/80">{product.mark}</span>
+                <article key={product.name} className="product-card flex flex-col border border-[#d1d8ce] bg-[#f8f8f4] p-4 sm:p-5">
+                  <div className="relative aspect-[16/10] overflow-hidden border border-[#d1d8ce] bg-[#e9eee7]">
+                    {product.screenshot ? (
+                      <>
+                        <img
+                          src={product.screenshot}
+                          alt={product.screenshotAlt}
+                          width={1280}
+                          height={720}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top"
+                        />
+                        <span className="absolute bottom-3 left-3 bg-[#102d25]/90 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-white">{product.screenshotCaption}</span>
+                      </>
+                    ) : (
+                      <div className="flex h-full flex-col justify-between p-6 text-forest">
+                        <div className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.14em] text-[#6a786d]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#b89a59]" />
+                          {product.previewTitle}
+                        </div>
+                        <div>
+                          <p className="text-2xl font-semibold tracking-[-.04em]">{product.name}</p>
+                          <p className="mt-2 max-w-[250px] text-sm leading-6 text-muted">{product.previewText}</p>
+                        </div>
+                        <span className="text-[9px] font-bold uppercase tracking-[.13em] text-[#6a786d]">Sign-in access</span>
+                      </div>
+                    )}
                   </div>
-                  <div className="mt-6 flex items-center justify-between gap-3"><span className="text-[9px] font-bold uppercase tracking-[.13em] text-muted">{product.status}</span><span className="h-1.5 w-1.5 rounded-full bg-[#80a66b]" /></div>
+                  <div className="mt-5 flex items-center justify-between gap-3"><span className="text-[9px] font-bold uppercase tracking-[.13em] text-muted">{product.status}</span><span className="h-1.5 w-1.5 rounded-full bg-[#80a66b]" /></div>
                   <h3 className="mt-3 text-2xl font-semibold tracking-[-.045em]">{product.name}</h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-muted">{product.description}</p>
                   <a href={product.href} target="_blank" rel="noopener noreferrer" className="focus-ring mt-7 flex items-center justify-between border-t border-line pt-4 text-xs font-bold text-forest">{product.action}<Arrow /></a>
