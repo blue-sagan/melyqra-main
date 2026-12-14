@@ -26,13 +26,14 @@ assert.match(home, /property="og:title"/i, "homepage has Open Graph metadata");
 assert.ok(existsSync(join(out, "assets/css/style.css")), "legacy service pages retain their stylesheet");
 assert.ok(existsSync(join(out, "privacy.html")), "privacy page remains available");
 assert.ok(existsSync(join(out, "terms.html")), "terms page remains available");
+assert.ok(!existsSync(join(process.cwd(), "index.html")), "obsolete static homepage source is removed");
 assert.ok(!existsSync(join(out, "mpesa-integration-kenya.html")), "retired payment landing page is not published");
 for (const file of ["software-development.html", "digital-solutions.html", "terms.html"]) {
   const legacyPage = read(file);
-  assert.doesNotMatch(legacyPage, /Melyqra Pay|Melyqra payment infrastructure|M-Pesa|melyqra\\.melyqratech\\.site/i, file + " has no retired payment product references");
+  assert.doesNotMatch(legacyPage, /Melyqra Pay|Melyqra payment infrastructure|M-Pesa/i, file + " has no retired payment product references");
+  assert.ok(!legacyPage.includes("melyqra.melyqratech.site"), file + " does not link to the repurposed Melyqra domain");
 }
 assert.ok(existsSync(join(out, "sitemap.xml")), "master sitemap remains available");
-assert.ok(!existsSync(join(out, "mpesa-integration-kenya.html")), "retired payment landing page is not exported");
 const sitemap = read("sitemap.xml");
 assert.ok(sitemap.includes("https://mcrm.melyqratech.site/sitemap.xml"), "master sitemap includes MCRM");
 assert.ok(!sitemap.includes("waw.melyqratech.site"), "master sitemap no longer lists the retired WhatsApp workspace");
@@ -41,6 +42,7 @@ assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available
 
 const workerSource = readFileSync(join(process.cwd(), "worker.js"), "utf8");
 assert.ok(workerSource.includes('path === "/mpesa-integration-kenya"'), "legacy payment URL redirects away from the retired page");
+assert.ok(!workerSource.includes("https://melyqratech.site/mpesa-integration-kenya"), "Worker sitemap no longer publishes the retired payment URL");
 
 const config = JSON.parse(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"));
 assert.equal(config.assets.directory, "./out", "Cloudflare serves the Next.js static export");
