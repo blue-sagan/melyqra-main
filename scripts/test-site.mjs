@@ -9,7 +9,7 @@ assert.ok(existsSync(join(out, "index.html")), "static homepage is exported");
 const home = read("index.html");
 assert.match(home, /<title>[^<]*Melyqra Tech[^<]*<\/title>/i, "homepage has a brand title");
 assert.match(home, /name="description"/i, "homepage has a meta description");
-assert.match(home, /rel="canonical" href="https:\/\/melyqratech\.site\//i, "homepage has the canonical URL");
+assert.ok(/rel="canonical" href="https:\/\/melyqratech\.site(?:\/)?"/i.test(home), "homepage has the canonical URL");
 assert.match(home, /<h1\b/i, "homepage has one primary heading");
 assert.equal((home.match(/<h1\b/gi) || []).length, 1, "homepage has exactly one H1");
 for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI-powered workflows"]) {
@@ -29,7 +29,7 @@ assert.ok(existsSync(join(out, "terms.html")), "terms page remains available");
 assert.ok(existsSync(join(out, "sitemap.xml")), "master sitemap remains available");
 const sitemap = read("sitemap.xml");
 assert.ok(sitemap.includes("https://mcrm.melyqratech.site/sitemap.xml"), "master sitemap includes MCRM");
-assert.doesNotMatch(sitemap, /waw\.melyqratech\.site/, "master sitemap no longer lists the retired WhatsApp workspace");
+assert.ok(!sitemap.includes("waw.melyqratech.site"), "master sitemap no longer lists the retired WhatsApp workspace");
 assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available");
 
 const config = JSON.parse(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"));
