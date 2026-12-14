@@ -67,22 +67,23 @@ function Arrow() {
 
 export default function HomePage() {
   return (
-    <>
+    <div className="relative isolate min-h-screen">
+      <div className="site-video-background fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <iframe
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[max(56.25vw,100vh)] w-[max(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2"
+          src="https://www.youtube-nocookie.com/embed/WOAEoVKb2UM?autoplay=1&mute=1&controls=0&loop=1&playlist=WOAEoVKb2UM&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1"
+          title="Melyqra Tech background video"
+          tabIndex={-1}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      </div>
+      <div className="relative z-10">
       <a href="#main" className="focus-ring sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-lime focus:px-4 focus:py-3">Skip to content</a>
       <SiteHeader />
 
       <main id="main">
-        <section id="top" className="relative overflow-hidden border-b border-[#29483d] bg-[#0b211a]">
-          <div className="hero-video absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-            <iframe
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[max(56.25vw,100vh)] w-[max(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2"
-              src="https://www.youtube-nocookie.com/embed/WOAEoVKb2UM?autoplay=1&mute=1&controls=0&loop=1&playlist=WOAEoVKb2UM&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1"
-              title="Melyqra Tech background video"
-              tabIndex={-1}
-              allow="autoplay; encrypted-media; picture-in-picture"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
+        <section id="top" className="relative overflow-hidden border-b border-[#29483d] bg-[#0b211a]/35">
           <div className="container-shell relative z-10 grid min-h-[680px] items-center gap-12 py-20 lg:grid-cols-[1.03fr_.97fr] lg:py-24">
             <div className="max-w-[650px]">
               <p className="eyebrow text-white">Independent technology company · Kenya</p>
@@ -177,7 +178,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="products" className="section-pad bg-[#eaece5]">
+        <section id="products" className="section-pad bg-[#eaece5]/86">
           <div className="container-shell">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-[650px]"><p className="eyebrow">Built and operated by us</p><h2 className="display-title mt-5 text-5xl font-semibold sm:text-6xl">Products made for real-world work.</h2></div>
@@ -226,7 +227,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="about" className="bg-forest py-20 text-white sm:py-24">
+        <section id="about" className="bg-forest/86 py-20 text-white sm:py-24">
           <div className="container-shell grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-center">
             <div><p className="eyebrow text-lime">About Melyqra Tech</p><h2 className="display-title mt-5 max-w-[680px] text-5xl font-semibold sm:text-6xl">Independent by nature. Collaborative by design.</h2></div>
             <div><p className="text-base leading-8 text-white/75">Melyqra Tech is an independent technology company based in Nairobi, Kenya. We create software and digital systems that help organisations improve how they operate, serve customers and grow.</p><p className="mt-5 text-sm leading-7 text-white/60">We combine hands-on product development with practical engineering — staying close to the problem, the people using the solution and the outcomes that matter.</p><div className="mt-8 flex flex-wrap gap-3"><span className="border border-white/20 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-white/70">Nairobi, Kenya</span><span className="border border-white/20 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-white/70">Africa-focused</span><span className="border border-white/20 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-white/70">Product-led engineering</span></div></div>
@@ -248,13 +249,14 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="border-t border-line bg-[#eaece5] py-8">
+      <footer className="border-t border-line bg-[#eaece5]/86 py-8">
         <div className="container-shell flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div><p className="text-sm font-extrabold tracking-[-.04em] text-ink">melyqra<span className="font-medium text-muted">tech</span></p><p className="mt-1 text-[10px] text-muted">Software, AI and digital products. Nairobi, Kenya.</p></div>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-semibold text-muted"><a className="focus-ring rounded" href="/privacy">Privacy</a><a className="focus-ring rounded" href="/terms">Terms</a><a className="focus-ring rounded" href="#top">Back to top ↑</a></nav>
           <p className="text-[10px] text-muted">© {new Date().getFullYear()} Melyqra Tech. All rights reserved.</p>
         </div>
       </footer>
-    </>
+      </div>
+    </div>
   );
 }
