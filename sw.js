@@ -1,105 +1,67 @@
 /*
- * MelyqraTech service worker
- *
- * Offline app shell for the studio site:
- * - precaches the shell on install
- * - navigations: network first, fall back to the cached shell offline
- * - same-origin static assets: stale while revalidate
- * - web fonts: cache first, they rarely change
+ * Melyqra Tech service worker.
+ * Navigations use network-first with an offline fallback; same-origin static
+ * assets use stale-while-revalidate. Version changes invalidate old page shells.
  */
-const CACHE = 'melyqratech-shell-v5';
+const CACHE = "melyqratech-shell-v6";
 const PRECACHE = [
-  './',
-  './index.html',
-  './404.html',
-  './privacy.html',
-  './terms.html',
-  './manifest.webmanifest',
-  './assets/css/style.css',
-  './assets/js/app.js',
-  './icons/icon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-512-maskable.png',
-  './icons/apple-touch-icon.png'
+  "./",
+  "./index.html",
+  "./404.html",
+  "./privacy.html",
+  "./terms.html",
+  "./manifest.webmanifest",
+  "./assets/css/style.css",
+  "./assets/js/app.js",
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-512-maskable.png",
+  "./icons/apple-touch-icon.png"
 ];
 
-self.addEventListener('install', (event) => {
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) =>
-        Promise.all(
-          PRECACHE.map((path) =>
-            cache.add(new Request(new URL(path, self.location.href))).catch(() => {})
-          )
-        )
-      )
+    caches.open(CACHE)
+      .then((cache) => Promise.all(
+        PRECACHE.map((path) => cache.add(new Request(new URL(path, self.location.href))).catch(() => {}))
+      ))
       .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
-      )
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET' || req.mode === 'websocket') return;
-  const url = new URL(req.url);
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET" || request.mode === "websocket") return;
+  const url = new URL(request.url);
 
-  // Page navigations: network first, fall back to the cached shell offline.
-  if (req.mode === 'navigate') {
+  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy));
-          return res;
+      fetch(request)
+        .then((response) => {
+          if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, response.clone()));
+          return response;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html")))
     );
     return;
   }
 
-  // Web fonts: cache first, they rarely change.
-  if (url.origin === 'https://fonts.gstatic.com') {
-    event.respondWith(
-      caches.match(req).then(
-        (cached) =>
-          cached ||
-          fetch(req).then((res) => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE).then((cache) => cache.put(req, copy));
-            }
-            return res;
-          })
-      )
-    );
-    return;
-  }
-
-  // Same-origin static assets: stale while revalidate.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req).then((cached) => {
-        const fresh = fetch(req)
-          .then((res) => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE).then((cache) => cache.put(req, copy));
-            }
-            return res;
-          })
-          .catch(() => cached);
+      caches.match(request).then((cached) => {
+        const fresh = fetch(request).then((response) => {
+          if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, response.clone()));
+          return response;
+        }).catch(() => cached);
         return cached || fresh;
       })
     );
