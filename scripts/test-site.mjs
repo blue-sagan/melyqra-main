@@ -47,7 +47,7 @@ assert.ok(existsSync(join(out, "project-screenshots/ihotel-guest-menu.png")), "a
 const ihotelScreenshot = readFileSync(ihotelScreenshotPath);
 const ihotelScreenshotSize = statSync(ihotelScreenshotPath).size;
 const ihotelGitBlobSha = createHash("sha1")
-  .update(Buffer.from("blob " + ihotelScreenshotSize + "\\0"))
+  .update(Buffer.from("blob " + ihotelScreenshotSize + "\0"))
   .update(ihotelScreenshot)
   .digest("hex");
 assert.equal(ihotelGitBlobSha, "b4dbafa8819d30d66be15591094e8fc85de70ef7", "iHotel screenshot is byte-for-byte the original asset from the iHotel repository");
