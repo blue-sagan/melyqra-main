@@ -17,7 +17,8 @@ assert.match(home, /title="Melyqra Tech background video"/, "background video ha
 assert.match(home, /aria-hidden="true"/, "decorative video is hidden from assistive technology");
 const sourceStyles = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
 assert.ok(sourceStyles.includes(".hero-video"), "hero background video has dedicated cover styling");
-const reducedMotionStyles = sourceStyles.slice(sourceStyles.indexOf("@media (prefers-reduced-motion: reduce)"));\nassert.ok(reducedMotionStyles.includes(".hero-video { display: none !important; }"), "background video is disabled for reduced-motion preferences");
+const reducedMotionStyles = sourceStyles.slice(sourceStyles.indexOf("@media (prefers-reduced-motion: reduce)"));
+assert.ok(reducedMotionStyles.includes(".hero-video { display: none !important; }"), "background video is disabled for reduced-motion preferences");
 
 assert.match(home, /<h1\b/i, "homepage has one primary heading");
 assert.equal((home.match(/<h1\b/gi) || []).length, 1, "homepage has exactly one H1");
