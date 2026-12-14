@@ -27,6 +27,9 @@ assert.ok(existsSync(join(out, "assets/css/style.css")), "legacy service pages r
 assert.ok(existsSync(join(out, "privacy.html")), "privacy page remains available");
 assert.ok(existsSync(join(out, "terms.html")), "terms page remains available");
 assert.ok(existsSync(join(out, "sitemap.xml")), "master sitemap remains available");
+const sitemap = read("sitemap.xml");
+assert.ok(sitemap.includes("https://mcrm.melyqratech.site/sitemap.xml"), "master sitemap includes MCRM");
+assert.doesNotMatch(sitemap, /waw\\.melyqratech\\.site/, "master sitemap no longer lists the retired WhatsApp workspace");
 assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available");
 
 const config = JSON.parse(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"));
