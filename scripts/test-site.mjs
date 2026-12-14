@@ -12,7 +12,7 @@ assert.match(home, /name="description"/i, "homepage has a meta description");
 assert.match(home, /rel="canonical" href="https:\/\/melyqratech\.site\//i, "homepage has the canonical URL");
 assert.match(home, /<h1\b/i, "homepage has one primary heading");
 assert.equal((home.match(/<h1\b/gi) || []).length, 1, "homepage has exactly one H1");
-for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI automation"]) {
+for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI & automation"]) {
   assert.ok(home.includes(phrase), "homepage includes " + phrase);
 }
 assert.doesNotMatch(home, /Melyqra Pay|M-Pesa|waw\.melyqratech\.site/i, "retired payment and WhatsApp URLs are not promoted");
