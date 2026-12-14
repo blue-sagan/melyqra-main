@@ -16,7 +16,7 @@ assert.match(home, /<video\\b[^>]*muted/i, "background video is muted for autopl
 assert.match(home, /<video\\b[^>]*loop/i, "background video loops");
 assert.match(home, /<video\\b[^>]*playsInline/i, "background video plays inline on mobile");
 assert.ok(!home.includes("youtube-nocookie.com") && !home.includes("youtube.com/embed"), "homepage does not embed YouTube");
-assert.match(home, /title="Melyqra Tech background video"/, "background video has an accessible title");
+assert.match(home, /aria-label="Nairobi cinematic drone footage"/, "background video has an accessible label");
 assert.match(home, /aria-hidden="true"/, "decorative video is hidden from assistive technology");
 assert.ok(home.includes("pointer-events-none"), "background video cannot capture pointer or scroll interaction");
 assert.ok(home.includes("overflow-hidden"), "background video is clipped without scrollbars");
