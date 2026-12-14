@@ -10,6 +10,15 @@ const home = read("index.html");
 assert.match(home, /<title>[^<]*Melyqra Tech[^<]*<\/title>/i, "homepage has a brand title");
 assert.match(home, /name="description"/i, "homepage has a meta description");
 assert.ok(/rel="canonical" href="https:\/\/melyqratech\.site(?:\/)?"/i.test(home), "homepage has the canonical URL");
+assert.match(home, /youtube-nocookie\\.com\\/embed\\/WOAEoVKb2UM/, "homepage hero uses the requested YouTube video");
+assert.match(home, /autoplay=1[^"]*mute=1|mute=1[^"]*autoplay=1/, "hero background is configured for muted autoplay");
+assert.match(home, /loop=1[^"]*playlist=WOAEoVKb2UM|playlist=WOAEoVKb2UM[^"]*loop=1/, "hero background loops the requested video");
+assert.match(home, /title="Melyqra Tech background video"/, "background video has an accessible title");
+assert.match(home, /aria-hidden="true"/, "decorative video is hidden from assistive technology");
+const sourceStyles = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
+assert.match(sourceStyles, /\\.hero-video/, "hero background video has dedicated cover styling");
+assert.match(sourceStyles, /prefers-reduced-motion: reduce[\\s\\S]*?hero-video/, "background video is disabled for reduced-motion preferences");
+
 assert.match(home, /<h1\b/i, "homepage has one primary heading");
 assert.equal((home.match(/<h1\b/gi) || []).length, 1, "homepage has exactly one H1");
 for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI-powered workflows"]) {
