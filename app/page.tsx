@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { SiteHeader } from "./components/site-header";
 import { ContactForm } from "./components/contact-form";
 
