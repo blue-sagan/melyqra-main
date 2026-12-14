@@ -3,7 +3,7 @@
   "name": "melyqra-main",
   "compatibility_date": "2026-11-29",
   "assets": {
-    "directory": "./dist",
+    "directory": "./out",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": true,

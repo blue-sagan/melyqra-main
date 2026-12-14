@@ -1,31 +1,38 @@
-# MelyqraTech — Studio Site
+# Melyqra Tech — Next.js studio website
 
-Premium single-page studio site with PWA support, built as a static site with no
-build step.
+The Melyqra Tech public website is built with Next.js App Router, React, Tailwind CSS v4 and a static export deployed to Cloudflare Workers Assets.
 
-## Structure
+## Stack
 
-- `index.html` — the landing page (hero, credibility, products, capabilities,
-  why, process, technology, contact, footer)
-- `404.html` — custom not-found page
-- `privacy.html`, `terms.html` — legal pages
-- `assets/css/style.css` — the design system and components
-- `assets/js/app.js` — interactions, scroll reveal, animated hero network,
-  animated stats, contact form
-- `assets/img/` — real product screenshots (iHotel, Melyqra)
-- `icons/` — app icons generated from the brand mark
-- `manifest.webmanifest` — installable app manifest
-- `sw.js` — service worker: offline app shell
+- Next.js 15 / React 19
+- Tailwind CSS v4 via the official PostCSS integration
+- TypeScript
+- Cloudflare Workers Static Assets
+- GitHub Actions build, test and production deployment
 
-## Deploy
+## Local development
 
-Drop these files on any static host at the domain root (Netlify, GitHub Pages,
-Cloudflare Pages, S3, etc.). No build step. Root paths are used
-(`start_url: "/"`), so the site is meant to be served from the domain root.
+```bash
+npm install
+npm run dev
+```
 
-## Notes
+## Build and verify
 
-- The service worker only registers over HTTP(S), not `file://`.
-- Product links (`ihotel.melyqratech.site`, `melyqra.melyqratech.site`) and the
-  WhatsApp contact are preserved from the original site.
-- Animations respect `prefers-reduced-motion`.
+```bash
+npm run build
+npm test
+```
+
+The build exports the Next.js application to `out/`, stages the existing brand assets and legacy service/legal pages, and synchronizes the Worker fallback HTML. The Worker continues to serve the static export through its existing `ASSETS` binding.
+
+## Deployment
+
+Production is deployed to the existing Cloudflare Worker `melyqra-main` on `https://melyqratech.site`. GitHub Actions deploys only after changes are merged to `main`; pull requests run the build and regression checks without changing production.
+
+## Important boundaries
+
+- Keep the `melyqra-main` Worker, its custom domain, and its `ASSETS` binding.
+- Do not deploy this site to Netlify.
+- The separate `blue-sagan/melyqra` repository is not this website; it is reserved for the SmartPremises AI Rust/CCTV project.
+- Existing service pages and legal documents remain available while the homepage moves to Next.js.

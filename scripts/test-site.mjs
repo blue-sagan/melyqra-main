@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const out = join(process.cwd(), "out");
+const read = (file) => readFileSync(join(out, file), "utf8");
+
+assert.ok(existsSync(join(out, "index.html")), "static homepage is exported");
+const home = read("index.html");
+assert.match(home, /<title>[^<]*Melyqra Tech[^<]*<\/title>/i, "homepage has a brand title");
+assert.match(home, /name="description"/i, "homepage has a meta description");
+assert.ok(/rel="canonical" href="https:\/\/melyqratech\.site(?:\/)?"/i.test(home), "homepage has the canonical URL");
+assert.match(home, /<h1\b/i, "homepage has one primary heading");
+assert.equal((home.match(/<h1\b/gi) || []).length, 1, "homepage has exactly one H1");
+for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI-powered workflows"]) {
+  assert.ok(home.includes(phrase), "homepage includes " + phrase);
+}
+assert.doesNotMatch(home, /Melyqra Pay|M-Pesa|waw\.melyqratech\.site/i, "retired payment and WhatsApp URLs are not promoted");
+assert.ok(home.includes("https://mcrm.melyqratech.site/"), "homepage links to MCRM");
+assert.ok(home.includes("https://ihotel.melyqratech.site/"), "homepage links to iHotel");
+assert.ok(home.includes("https://megan.melyqratech.site/"), "homepage links to Megan");
+assert.ok(home.includes("https://wa.me/254747325843"), "project enquiry opens the published WhatsApp contact");
+assert.match(home, /application\/ld\+json/, "homepage includes structured organization data");
+assert.match(home, /name="viewport"/i, "homepage has a mobile viewport");
+assert.match(home, /property="og:title"/i, "homepage has Open Graph metadata");
+assert.ok(existsSync(join(out, "assets/css/style.css")), "legacy service pages retain their stylesheet");
+assert.ok(existsSync(join(out, "privacy.html")), "privacy page remains available");
+assert.ok(existsSync(join(out, "terms.html")), "terms page remains available");
+assert.ok(existsSync(join(out, "sitemap.xml")), "master sitemap remains available");
+const sitemap = read("sitemap.xml");
+assert.ok(sitemap.includes("https://mcrm.melyqratech.site/sitemap.xml"), "master sitemap includes MCRM");
+assert.ok(!sitemap.includes("waw.melyqratech.site"), "master sitemap no longer lists the retired WhatsApp workspace");
+assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available");
+
+const config = JSON.parse(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"));
+assert.equal(config.assets.directory, "./out", "Cloudflare serves the Next.js static export");
+assert.equal(config.assets.binding, "ASSETS", "Worker asset binding is preserved");
+console.log("Melyqra Tech Next.js export, content, SEO and Cloudflare asset checks passed.");
