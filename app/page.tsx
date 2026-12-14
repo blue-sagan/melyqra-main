@@ -83,13 +83,11 @@ export default function HomePage() {
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
-          <div className="absolute inset-0 z-[1] bg-gradient-to-br from-[#071b15]/90 via-[#0a211b]/78 to-[#102d25]/82" aria-hidden="true" />
-          <div className="surface-grid absolute inset-0 z-[2] opacity-[.13]" aria-hidden="true" />
           <div className="container-shell relative z-10 grid min-h-[680px] items-center gap-12 py-20 lg:grid-cols-[1.03fr_.97fr] lg:py-24">
             <div className="max-w-[650px]">
-              <p className="eyebrow text-lime">Independent technology company · Kenya</p>
+              <p className="eyebrow text-white">Independent technology company · Kenya</p>
               <h1 className="display-title mt-7 max-w-[680px] text-[clamp(3.6rem,7.6vw,6.7rem)] font-semibold">
-                We build the <span className="text-forest">systems</span> that move business forward.
+                We build the <span className="text-white">systems</span> that move business forward.
               </h1>
               <p className="mt-7 max-w-[530px] text-[16px] leading-8 text-white/80 sm:text-[18px]">
                 Melyqra Tech designs and engineers custom software, AI-powered workflows and digital products for organisations ready to do more with technology.
@@ -99,7 +97,7 @@ export default function HomePage() {
                 <a href="#products" className="button-outline hero-outline focus-ring">Explore our products <span aria-hidden="true">↓</span></a>
               </div>
               <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/20 pt-5 text-[11px] font-semibold uppercase tracking-[.12em] text-white/65">
-                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-lime" /> Nairobi, Kenya</span>
+                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-white" /> Nairobi, Kenya</span>
                 <span>Built for Africa and beyond</span>
               </div>
             </div>
