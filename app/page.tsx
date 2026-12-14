@@ -117,7 +117,7 @@ export default function HomePage() {
                   </div>
                   <div className="min-h-[330px] p-2 sm:p-3">
                     <div className="flex items-center justify-between">
-                      <div><p className="text-[9px] text-muted">Monday, 14 December</p><p className="mt-1 text-sm font-bold text-ink">Your digital ecosystem</p></div>
+                      <div><p className="text-[9px] text-muted">PRODUCT PORTFOLIO / OVERVIEW</p><p className="mt-1 text-sm font-bold text-ink">Your digital ecosystem</p></div>
                       <span className="rounded-full bg-[#edf3e9] px-2 py-1 text-[8px] font-bold text-forest">● Connected</span>
                     </div>
                     <div className="mt-5 grid grid-cols-2 gap-2">
