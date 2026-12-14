@@ -37,7 +37,8 @@ assert.ok(existsSync(join(out, "sitemap.xml")), "master sitemap remains availabl
 const sitemap = read("sitemap.xml");
 assert.ok(sitemap.includes("https://mcrm.melyqratech.site/sitemap.xml"), "master sitemap includes MCRM");
 assert.ok(!sitemap.includes("waw.melyqratech.site"), "master sitemap no longer lists the retired WhatsApp workspace");
-assert.ok(!sitemap.includes("mpesa-integration-kenya"), "main sitemap no longer lists the retired payment page");
+assert.ok(existsSync(join(out, "sitemap-main.xml")), "main page sitemap remains available");
+assert.ok(!read("sitemap-main.xml").includes("mpesa-integration-kenya"), "main sitemap no longer lists the retired payment page");
 assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available");
 
 const workerSource = readFileSync(join(process.cwd(), "worker.js"), "utf8");
