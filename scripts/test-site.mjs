@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 
 const out = join(process.cwd(), "out");
@@ -34,6 +35,22 @@ assert.ok(sourceStyles.includes("background: rgba(245,244,239,.86)"), "light con
 
 assert.match(home, /<h1\b/i, "homepage has one primary heading");
 assert.equal((home.match(/<h1\b/gi) || []).length, 1, "homepage has exactly one H1");
+assert.ok(home.includes("/project-screenshots/ihotel-guest-menu.png"), "iHotel card uses the authentic guest-menu screenshot");
+assert.ok(home.includes("Guest menu · demonstration data"), "iHotel screenshot is labelled as demonstration data");
+assert.ok(home.includes("Protected workspace"), "products without approved screenshots are identified honestly");
+assert.ok(!home.includes("PRODUCT OPERATIONS / OVERVIEW"), "homepage does not present the former fabricated operations dashboard");
+assert.ok(!home.includes("Your digital ecosystem"), "homepage does not present fabricated product metrics");
+assert.ok(!home.includes("Live preview"), "homepage does not claim the removed mock UI is a live preview");
+const ihotelScreenshotPath = join(process.cwd(), "public/project-screenshots/ihotel-guest-menu.png");
+assert.ok(existsSync(ihotelScreenshotPath), "authentic iHotel screenshot exists in the public source assets");
+assert.ok(existsSync(join(out, "project-screenshots/ihotel-guest-menu.png")), "authentic iHotel screenshot is exported for Cloudflare");
+const ihotelScreenshot = readFileSync(ihotelScreenshotPath);
+const ihotelScreenshotSize = statSync(ihotelScreenshotPath).size;
+const ihotelGitBlobSha = createHash("sha1")
+  .update(Buffer.from("blob " + ihotelScreenshotSize + "\\0"))
+  .update(ihotelScreenshot)
+  .digest("hex");
+assert.equal(ihotelGitBlobSha, "b4dbafa8819d30d66be15591094e8fc85de70ef7", "iHotel screenshot is byte-for-byte the original asset from the iHotel repository");
 for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI-powered workflows"]) {
   assert.ok(home.includes(phrase), "homepage includes " + phrase);
 }
