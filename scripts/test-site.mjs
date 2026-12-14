@@ -17,13 +17,17 @@ assert.match(home, /title="Melyqra Tech background video"/, "background video ha
 assert.match(home, /aria-hidden="true"/, "decorative video is hidden from assistive technology");
 assert.ok(home.includes("pointer-events-none"), "background video cannot capture pointer or scroll interaction");
 assert.ok(home.includes("overflow-hidden"), "background video is clipped without scrollbars");
+assert.ok(home.includes("site-video-background"), "background video is mounted at the page root");
+assert.ok(home.includes("site-video-background fixed inset-0 z-0 overflow-hidden"), "background video remains fixed behind the full document");
+assert.equal(home.split("<iframe").length - 1, 1, "the full-page background reuses one video player");
 assert.ok(!home.includes("bg-gradient-to-br from-[#071b15]/90"), "hero has no green gradient overlay");
 assert.ok(!home.includes("surface-grid absolute inset-0 z-[2]"), "hero has no decorative overlay over the video");
 assert.ok(home.includes('text-white">systems</span>'), "hero headline text is white");
 const sourceStyles = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
-assert.ok(sourceStyles.includes(".hero-video"), "hero background video has dedicated cover styling");
+assert.ok(sourceStyles.includes(".site-video-background"), "full-page background video has dedicated cover styling");
 const reducedMotionStyles = sourceStyles.slice(sourceStyles.indexOf("@media (prefers-reduced-motion: reduce)"));
-assert.ok(reducedMotionStyles.includes(".hero-video { display: none !important; }"), "background video is disabled for reduced-motion preferences");
+assert.ok(reducedMotionStyles.includes(".site-video-background { display: none !important; }"), "background video is disabled for reduced-motion preferences");
+assert.ok(sourceStyles.includes("background: rgba(245,244,239,.86)"), "light content sections let the full-page video show through");
 
 assert.match(home, /<h1\b/i, "homepage has one primary heading");
 assert.equal((home.match(/<h1\b/gi) || []).length, 1, "homepage has exactly one H1");

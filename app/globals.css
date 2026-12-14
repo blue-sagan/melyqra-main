@@ -15,14 +15,14 @@
 :root {
   color-scheme: light;
   scroll-behavior: smooth;
-  background: #f5f4ef;
+  background: #0b211a;
 }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 88px; }
 body {
   margin: 0;
-  background: #f5f4ef;
+  background: #0b211a;
   color: #17221e;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -34,7 +34,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: #d2f36b; color: #17221e; }
 
 .container-shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
-.section-pad { padding-block: clamp(76px, 9vw, 132px); }
+.section-pad { padding-block: clamp(76px, 9vw, 132px); background: rgba(245,244,239,.86); }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #496257; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .eyebrow::before { width: 24px; height: 1px; background: currentColor; content: ""; }
 .display-title { letter-spacing: -.065em; line-height: .98; }
@@ -57,8 +57,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-link::after { position: absolute; right: 0; bottom: -8px; left: 0; height: 1px; background: #173e32; content: ""; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
 .nav-link:hover::after { transform: scaleX(1); }
 .hero-orb { position: absolute; border-radius: 9999px; filter: blur(1px); pointer-events: none; }
-.hero-video { background: #0b211a; overflow: hidden; pointer-events: none; }
-.hero-video iframe { display: block; border: 0; pointer-events: none; }
+.site-video-background { background: #0b211a; overflow: hidden; pointer-events: none; }
+.site-video-background iframe { display: block; border: 0; pointer-events: none; }
 .hero-outline { border-color: rgba(255,255,255,.72); color: #fff; }
 .hero-outline:hover { border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.12); }
 .stat-rule + .stat-rule { border-left: 1px solid rgba(255,255,255,.18); }
@@ -71,5 +71,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .hero-video { display: none !important; }
+  .site-video-background { display: none !important; }
+  body { background: #f5f4ef; }
 }
