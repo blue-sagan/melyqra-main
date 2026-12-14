@@ -18,8 +18,8 @@ assert.match(home, /aria-hidden="true"/, "decorative video is hidden from assist
 assert.ok(home.includes("pointer-events-none"), "background video cannot capture pointer or scroll interaction");
 assert.ok(home.includes("overflow-hidden"), "background video is clipped without scrollbars");
 assert.ok(home.includes("site-video-background"), "background video is mounted at the page root");
-assert.match(home, /site-video-background[\\s\\S]*?position:fixed|fixed[^"]*site-video-background/, "background video remains fixed behind the full document");
-assert.ok((home.match(/youtube-nocookie\\.com\\/embed\\/WOAEoVKb2UM/g) || []).length === 1, "the full-page background reuses one video player");
+assert.ok(home.includes("site-video-background fixed inset-0 z-0 overflow-hidden"), "background video remains fixed behind the full document");
+assert.equal(home.split("youtube-nocookie.com/embed/WOAEoVKb2UM").length - 1, 1, "the full-page background reuses one video player");
 assert.ok(!home.includes("bg-gradient-to-br from-[#071b15]/90"), "hero has no green gradient overlay");
 assert.ok(!home.includes("surface-grid absolute inset-0 z-[2]"), "hero has no decorative overlay over the video");
 assert.ok(home.includes('text-white">systems</span>'), "hero headline text is white");
