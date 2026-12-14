@@ -69,14 +69,21 @@ export default function HomePage() {
   return (
     <div className="relative isolate min-h-screen">
       <div className="site-video-background fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <iframe
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[max(56.25vw,100vh)] w-[max(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2"
-          src="https://www.youtube-nocookie.com/embed/WOAEoVKb2UM?autoplay=1&mute=1&controls=0&loop=1&playlist=WOAEoVKb2UM&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1"
-          title="Melyqra Tech background video"
-          tabIndex={-1}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        <video
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          disablePictureInPicture
+          aria-label="Nairobi cinematic drone footage"
+        >
+          <source
+            src="https://raw.githubusercontent.com/blue-sagan/melyqra-main/main/NAIROBI%20CINEMATIC%20DRONE%20SHOT%2C%20Shot%20on%20DJI%20MAVIC%203%20CLASSIC.mp4"
+            type="video/mp4"
+          />
+        </video>
       </div>
       <div className="relative z-10">
       <a href="#main" className="focus-ring sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-lime focus:px-4 focus:py-3">Skip to content</a>
