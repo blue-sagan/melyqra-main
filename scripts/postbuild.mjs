@@ -10,7 +10,6 @@ const staticFiles = [
   "ai-solutions.html",
   "megan-ai.html",
   "digital-solutions.html",
-  "mpesa-integration-kenya.html",
   "privacy.html",
   "terms.html",
   "404.html",
@@ -37,7 +36,6 @@ const fallbackFiles = {
   "/ai-solutions": "ai-solutions.html",
   "/megan-ai": "megan-ai.html",
   "/digital-solutions": "digital-solutions.html",
-  "/mpesa-integration-kenya": "mpesa-integration-kenya.html",
   "/privacy": "privacy.html",
   "/terms": "terms.html"
 };
