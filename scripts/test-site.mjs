@@ -19,7 +19,7 @@ assert.ok(home.includes("pointer-events-none"), "background video cannot capture
 assert.ok(home.includes("overflow-hidden"), "background video is clipped without scrollbars");
 assert.ok(home.includes("site-video-background"), "background video is mounted at the page root");
 assert.ok(home.includes("site-video-background fixed inset-0 z-0 overflow-hidden"), "background video remains fixed behind the full document");
-assert.equal((home.match(/<iframe\\b/g) || []).length, 1, "the full-page background reuses one video player");
+assert.equal(home.split("<iframe").length - 1, 1, "the full-page background reuses one video player");
 assert.ok(!home.includes("bg-gradient-to-br from-[#071b15]/90"), "hero has no green gradient overlay");
 assert.ok(!home.includes("surface-grid absolute inset-0 z-[2]"), "hero has no decorative overlay over the video");
 assert.ok(home.includes('text-white">systems</span>'), "hero headline text is white");
