@@ -56,7 +56,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-link:hover { color: #173e32; }
 .nav-link::after { position: absolute; right: 0; bottom: -8px; left: 0; height: 1px; background: #173e32; content: ""; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
 .nav-link:hover::after { transform: scaleX(1); }
-.hero-orb { position: absolute; border-radius: 9999px; filter: blur(1px); pointer-events: none; }\n.hero-video { background: #0b211a; overflow: hidden; pointer-events: none; }\n.hero-video iframe { display: block; border: 0; pointer-events: none; }\n.hero-outline { border-color: rgba(255,255,255,.72); color: #fff; }\n.hero-outline:hover { border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.12); }
+.hero-orb { position: absolute; border-radius: 9999px; filter: blur(1px); pointer-events: none; }
+.hero-video { background: #0b211a; overflow: hidden; pointer-events: none; }
+.hero-video iframe { display: block; border: 0; pointer-events: none; }
+.hero-outline { border-color: rgba(255,255,255,.72); color: #fff; }
+.hero-outline:hover { border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.12); }
 .stat-rule + .stat-rule { border-left: 1px solid rgba(255,255,255,.18); }
 .form-control { width: 100%; border: 1px solid #d5dbd2; border-radius: 4px; background: #fff; padding: 13px 14px; color: #17221e; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
 .form-control:focus { border-color: #527b62; box-shadow: 0 0 0 3px rgba(82,123,98,.13); }
@@ -66,5 +70,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .section-pad { padding-block: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }\n  .hero-video { display: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .hero-video { display: none !important; }
 }
