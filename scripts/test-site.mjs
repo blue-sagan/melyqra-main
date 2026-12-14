@@ -11,10 +11,10 @@ assert.match(home, /<title>[^<]*Melyqra Tech[^<]*<\/title>/i, "homepage has a br
 assert.match(home, /name="description"/i, "homepage has a meta description");
 assert.ok(/rel="canonical" href="https:\/\/melyqratech\.site(?:\/)?"/i.test(home), "homepage has the canonical URL");
 assert.ok(home.includes("raw.githubusercontent.com/blue-sagan/melyqra-main/main/NAIROBI%20CINEMATIC%20DRONE%20SHOT%2C%20Shot%20on%20DJI%20MAVIC%203%20CLASSIC.mp4"), "homepage uses the Nairobi MP4 stored in the GitHub repository");
-assert.match(home, /<video\\b[^>]*autoplay/i, "background video is configured for autoplay");
-assert.match(home, /<video\\b[^>]*muted/i, "background video is muted for autoplay compatibility");
-assert.match(home, /<video\\b[^>]*loop/i, "background video loops");
-assert.match(home, /<video\\b[^>]*playsInline/i, "background video plays inline on mobile");
+assert.match(home, /<video[^>]*autoplay/i, "background video is configured for autoplay");
+assert.match(home, /<video[^>]*muted/i, "background video is muted for autoplay compatibility");
+assert.match(home, /<video[^>]*loop/i, "background video loops");
+assert.match(home, /<video[^>]*playsInline/i, "background video plays inline on mobile");
 assert.ok(!home.includes("youtube-nocookie.com") && !home.includes("youtube.com/embed"), "homepage does not embed YouTube");
 assert.match(home, /aria-label="Nairobi cinematic drone footage"/, "background video has an accessible label");
 assert.match(home, /aria-hidden="true"/, "decorative video is hidden from assistive technology");
