@@ -15,6 +15,11 @@ assert.match(home, /autoplay=1[^"]*mute=1|mute=1[^"]*autoplay=1/, "hero backgrou
 assert.match(home, /loop=1[^"]*playlist=WOAEoVKb2UM|playlist=WOAEoVKb2UM[^"]*loop=1/, "hero background loops the requested video");
 assert.match(home, /title="Melyqra Tech background video"/, "background video has an accessible title");
 assert.match(home, /aria-hidden="true"/, "decorative video is hidden from assistive technology");
+assert.ok(home.includes("pointer-events-none"), "background video cannot capture pointer or scroll interaction");
+assert.ok(home.includes("overflow-hidden"), "background video is clipped without scrollbars");
+assert.ok(!home.includes("bg-gradient-to-br from-[#071b15]/90"), "hero has no green gradient overlay");
+assert.ok(!home.includes("surface-grid absolute inset-0 z-[2]"), "hero has no decorative overlay over the video");
+assert.ok(home.includes("text-white">systems</span>"), "hero headline text is white");
 const sourceStyles = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
 assert.ok(sourceStyles.includes(".hero-video"), "hero background video has dedicated cover styling");
 const reducedMotionStyles = sourceStyles.slice(sourceStyles.indexOf("@media (prefers-reduced-motion: reduce)"));
