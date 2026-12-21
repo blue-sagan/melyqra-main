@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     title: "Melyqra Tech | Software, AI & Digital Products",
     description:
       "We design, build and operate dependable software, AI-powered workflows and digital products for businesses in Kenya and across Africa.",
-    images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "Melyqra Tech" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Melyqra Tech — Custom Software, AI and Digital Products" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Melyqra Tech | Software, AI & Digital Products",
     description: "Software, AI and digital products engineered for real-world business.",
-    images: ["/icons/icon-512.png"],
+    images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
   icons: {
