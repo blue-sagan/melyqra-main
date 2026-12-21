@@ -32,7 +32,7 @@ Melyqra Tech scopes technology around defined business needs. Projects consider 
 
 ## Product and company accuracy
 
-Use the official product websites as the source for current product features, availability, pricing and release status. Do not infer that a feature is live merely because it appears in a roadmap or concept description. Melyqra Pay is retired and is not a current company product.
+Use the official product websites as the source for current product features, availability, pricing and release status. Do not infer that a feature is live merely because it appears in a roadmap or concept description.
 
 ## Discovery and navigation
 
