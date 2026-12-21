@@ -78,6 +78,46 @@ const organization = {
       name: "Melyqra Tech",
       publisher: { "@id": "https://melyqratech.site/#organization" },
     },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ihotel.melyqratech.site/#software",
+      "name": "iHotel",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://ihotel.melyqratech.site/",
+      "description": "Hotel and restaurant operations software for rooms, staff, QR menus, orders and inventory.",
+      "publisher": { "@id": "https://melyqratech.site/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://megan.melyqratech.site/#software",
+      "name": "Megan AI",
+      "applicationCategory": "AIApplication",
+      "operatingSystem": "Web",
+      "url": "https://megan.melyqratech.site/",
+      "description": "A personal AI assistant for research, task planning and user-controlled work preparation.",
+      "publisher": { "@id": "https://melyqratech.site/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://mcrm.melyqratech.site/#software",
+      "name": "MCRM",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://mcrm.melyqratech.site/",
+      "description": "A customer relationship and messaging workspace for business conversations, contacts and follow-ups.",
+      "publisher": { "@id": "https://melyqratech.site/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://melyqraguard.melyqratech.site/#software",
+      "name": "Melyqra Guard",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web",
+      "url": "https://melyqraguard.melyqratech.site/",
+      "description": "An AI-assisted CCTV and perimeter security analytics platform for incident monitoring, escalation and staff attendance workflows.",
+      "publisher": { "@id": "https://melyqratech.site/#organization" }
+    },
   ],
 };
 
