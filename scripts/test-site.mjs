@@ -51,7 +51,7 @@ const ihotelGitBlobSha = createHash("sha1")
   .update(ihotelScreenshot)
   .digest("hex");
 assert.equal(ihotelGitBlobSha, "b4dbafa8819d30d66be15591094e8fc85de70ef7", "iHotel screenshot is byte-for-byte the original asset from the iHotel repository");
-for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI-powered workflows"]) {
+for (const phrase of ["iHotel", "Megan AI", "MCRM", "Melyqra Guard", "Custom software", "AI-powered workflows"]) {
   assert.ok(home.includes(phrase), "homepage includes " + phrase);
 }
 assert.doesNotMatch(home, /Melyqra Pay|M-Pesa|waw\.melyqratech\.site/i, "retired payment and WhatsApp URLs are not promoted");
