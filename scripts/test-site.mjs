@@ -95,4 +95,5 @@ assert.ok(!workerSource.includes("https://melyqratech.site/mpesa-integration-ken
 const config = JSON.parse(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"));
 assert.equal(config.assets.directory, "./out", "Cloudflare serves the Next.js static export");
 assert.equal(config.assets.binding, "ASSETS", "Worker asset binding is preserved");
+assert.ok(config.previews && typeof config.previews === "object", "Cloudflare Worker previews are enabled for pull requests");
 console.log("Melyqra Tech Next.js export, content, SEO and Cloudflare asset checks passed.");
