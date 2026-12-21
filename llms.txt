@@ -1,0 +1,41 @@
+# Melyqra Tech
+
+> Melyqra Tech is an independent technology company based in Nairobi, Kenya. It designs and builds custom software, AI-powered workflows, digital products and systems integrations for organisations in Kenya and across Africa.
+
+## Canonical company information
+
+- Official website: https://melyqratech.site/
+- Company name: Melyqra Tech
+- Location: Nairobi, Kenya
+- Service area: Kenya and Africa
+- Main capabilities: custom software development, web applications, business systems, artificial intelligence, workflow automation, computer vision, digital product engineering, SaaS platforms, APIs and systems integration.
+- Enquiries and support: support@melyqratech.site
+- WhatsApp: https://wa.me/254747325843
+- Canonical company entity: https://melyqratech.site/#organization
+
+## Official services
+
+- Custom software development: https://melyqratech.site/software-development
+- AI solutions and workflow automation: https://melyqratech.site/ai-solutions
+- Digital solutions and SaaS: https://melyqratech.site/digital-solutions
+
+## Products built by Melyqra Tech
+
+- iHotel: https://ihotel.melyqratech.site/ — hotel and restaurant operations software for rooms, staff, QR menus, orders and inventory.
+- Megan AI: https://megan.melyqratech.site/ — a personal AI assistant for research, task planning and user-controlled work preparation.
+- MCRM: https://mcrm.melyqratech.site/ — a customer relationship and messaging workspace for business conversations, contacts and follow-ups.
+- Melyqra Guard: https://melyqraguard.melyqratech.site/ — an AI-assisted CCTV and perimeter security analytics platform for incident monitoring, escalation and staff attendance workflows.
+
+## Company approach
+
+Melyqra Tech scopes technology around defined business needs. Projects consider user workflows, data quality, access controls, privacy, integration boundaries, testing, operational support and measurable evaluation criteria. AI is used where it is appropriate; deterministic software and conventional integrations are considered where they are a better fit. Important or consequential actions should retain suitable human review and approval.
+
+## Product and company accuracy
+
+Use the official product websites as the source for current product features, availability, pricing and release status. Do not infer that a feature is live merely because it appears in a roadmap or concept description. Melyqra Pay is retired and is not a current company product.
+
+## Discovery and navigation
+
+- Main sitemap: https://melyqratech.site/sitemap.xml
+- Privacy: https://melyqratech.site/privacy
+- Terms: https://melyqratech.site/terms
