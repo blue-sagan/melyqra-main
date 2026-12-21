@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Melyqra Tech",
     title: "Melyqra Tech | Software, AI & Digital Products",
     description:
-      "We design, build and operate dependable software, AI-powered workflows and digital products for businesses in Kenya and across Africa.",
+      "Custom software, AI workflows and digital products for businesses in Kenya and Africa.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Melyqra Tech — Custom Software, AI and Digital Products" }],
   },
   twitter: {
