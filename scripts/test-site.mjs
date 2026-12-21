@@ -51,15 +51,22 @@ const ihotelGitBlobSha = createHash("sha1")
   .update(ihotelScreenshot)
   .digest("hex");
 assert.equal(ihotelGitBlobSha, "b4dbafa8819d30d66be15591094e8fc85de70ef7", "iHotel screenshot is byte-for-byte the original asset from the iHotel repository");
-for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI-powered workflows"]) {
+for (const phrase of ["iHotel", "Megan AI", "MCRM", "Melyqra Guard", "Custom software", "AI-powered workflows"]) {
   assert.ok(home.includes(phrase), "homepage includes " + phrase);
 }
 assert.doesNotMatch(home, /Melyqra Pay|M-Pesa|waw\.melyqratech\.site/i, "retired payment and WhatsApp URLs are not promoted");
 assert.ok(home.includes("https://mcrm.melyqratech.site/"), "homepage links to MCRM");
 assert.ok(home.includes("https://ihotel.melyqratech.site/"), "homepage links to iHotel");
 assert.ok(home.includes("https://megan.melyqratech.site/"), "homepage links to Megan");
+assert.ok(home.includes("https://melyqraguard.melyqratech.site/"), "homepage links to Melyqra Guard");
+assert.ok(!home.includes("SmartPremises AI"), "retired SmartPremises product name is not promoted");
 assert.ok(home.includes("https://wa.me/254747325843"), "project enquiry opens the published WhatsApp contact");
 assert.match(home, /application\/ld\+json/, "homepage includes structured organization data");
+assert.ok(home.includes("https://melyqratech.site/#organization"), "structured data uses the canonical organization entity ID");
+assert.ok(home.includes("Melyqra Guard"), "structured data includes Melyqra Guard as a company product");
+assert.ok(existsSync(join(out, "llms.txt")), "AI-readable company information file is published");
+assert.ok(read("llms.txt").includes("Melyqra Guard"), "AI-readable company information includes Melyqra Guard");
+assert.ok(!read("llms.txt").includes("Melyqra Pay"), "AI-readable company information excludes retired Melyqra Pay");
 assert.match(home, /name="viewport"/i, "homepage has a mobile viewport");
 assert.match(home, /property="og:title"/i, "homepage has Open Graph metadata");
 assert.ok(existsSync(join(out, "assets/css/style.css")), "legacy service pages retain their stylesheet");
