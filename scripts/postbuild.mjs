@@ -14,6 +14,7 @@ const staticFiles = [
   "terms.html",
   "404.html",
   "robots.txt",
+  "llms.txt",
   "b050eaf5099644ee98df14fa194bca04.txt",
   "sitemap.xml",
   "sitemap-main.xml",
