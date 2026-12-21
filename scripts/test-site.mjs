@@ -62,7 +62,7 @@ assert.ok(home.includes("https://melyqraguard.melyqratech.site/"), "homepage lin
 assert.ok(!home.includes("SmartPremises AI"), "retired SmartPremises product name is not promoted");
 assert.ok(home.includes("https://wa.me/254747325843"), "project enquiry opens the published WhatsApp contact");
 assert.match(home, /application\/ld\+json/, "homepage includes structured organization data");
-const jsonLdMatch = home.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
+const jsonLdMatch = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
 assert.ok(jsonLdMatch, "homepage exposes a JSON-LD script");
 const structuredData = JSON.parse(jsonLdMatch[1]);
 assert.ok(structuredData["@graph"].some((entity) => entity["@type"] === "Organization" && entity["@id"] === "https://melyqratech.site/#organization"), "JSON-LD contains the canonical Melyqra Tech Organization entity");
