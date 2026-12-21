@@ -82,6 +82,7 @@ for (const file of ["software-development.html", "digital-solutions.html", "term
 assert.ok(existsSync(join(out, "sitemap.xml")), "master sitemap remains available");
 const sitemap = read("sitemap.xml");
 assert.ok(sitemap.includes("https://mcrm.melyqratech.site/sitemap.xml"), "master sitemap includes MCRM");
+assert.ok(sitemap.includes("https://melyqraguard.melyqratech.site/sitemap.xml"), "master sitemap includes Melyqra Guard");
 assert.ok(!sitemap.includes("waw.melyqratech.site"), "master sitemap no longer lists the retired WhatsApp workspace");
 assert.ok(existsSync(join(out, "sitemap-main.xml")), "main page sitemap remains available");
 assert.ok(!read("sitemap-main.xml").includes("mpesa-integration-kenya"), "main sitemap no longer lists the retired payment page");
