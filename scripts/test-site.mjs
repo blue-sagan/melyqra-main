@@ -62,6 +62,13 @@ assert.ok(home.includes("https://melyqraguard.melyqratech.site/"), "homepage lin
 assert.ok(!home.includes("SmartPremises AI"), "retired SmartPremises product name is not promoted");
 assert.ok(home.includes("https://wa.me/254747325843"), "project enquiry opens the published WhatsApp contact");
 assert.match(home, /application\/ld\+json/, "homepage includes structured organization data");
+const jsonLdMatch = home.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
+assert.ok(jsonLdMatch, "homepage exposes a JSON-LD script");
+const structuredData = JSON.parse(jsonLdMatch[1]);
+assert.ok(structuredData["@graph"].some((entity) => entity["@type"] === "Organization" && entity["@id"] === "https://melyqratech.site/#organization"), "JSON-LD contains the canonical Melyqra Tech Organization entity");
+for (const productName of ["iHotel", "Megan AI", "MCRM", "Melyqra Guard"]) {
+  assert.ok(structuredData["@graph"].some((entity) => entity["@type"] === "SoftwareApplication" && entity.name === productName && entity.publisher?.["@id"] === "https://melyqratech.site/#organization"), "JSON-LD connects " + productName + " to the corporate Organization");
+}
 assert.ok(home.includes("https://melyqratech.site/#organization"), "structured data uses the canonical organization entity ID");
 assert.ok(home.includes("Melyqra Guard"), "structured data includes Melyqra Guard as a company product");
 assert.ok(existsSync(join(out, "llms.txt")), "AI-readable company information file is published");
