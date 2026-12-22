@@ -100,3 +100,5 @@ assert.equal(config.assets.directory, "./out", "Cloudflare serves the Next.js st
 assert.equal(config.assets.binding, "ASSETS", "Worker asset binding is preserved");
 assert.ok(config.previews && typeof config.previews === "object", "Cloudflare Worker previews are enabled for pull requests");
 console.log("Melyqra Tech Next.js export, content, SEO and Cloudflare asset checks passed.");
+
+assert.ok((await readFile("app/page.tsx", "utf8")).includes("https://melyqraguard.melyqratech.site/"), "company homepage links to Melyqra Guard");
