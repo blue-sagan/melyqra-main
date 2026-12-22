@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | Melyqra Tech",
   },
   description:
-    "Melyqra Tech is an independent technology company in Nairobi, Kenya, building custom software, AI-powered workflows and digital products for businesses in Kenya and across Africa.",
+    "Melyqra Tech is a Kenya-based software and AI company building custom digital products and automation for businesses across Kenya and Africa.",
   applicationName: "Melyqra Tech",
   alternates: { canonical: "/" },
   openGraph: {
