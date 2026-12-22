@@ -132,7 +132,7 @@ assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available
 
 const workerSource = readFileSync(join(process.cwd(), "worker.js"), "utf8");
 const embeddedTextAsset = (name) => {
-  const line = workerSource.split("\\n").find((entry) => entry.startsWith("const " + name + " = "));
+  const line = workerSource.split("\n").find((entry) => entry.startsWith("const " + name + " = "));
   assert.ok(line, "Worker embeds " + name);
   return JSON.parse(line.slice(("const " + name + " = ").length).replace(/;$/, ""));
 };
