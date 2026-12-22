@@ -63,6 +63,10 @@ const mainSitemap = read("sitemap-main.xml");
 assert.ok(meganInfo.includes("https://melyqratech.site/#organization"), "Megan information page links to the canonical company entity");
 assert.doesNotMatch(meganInfo, /#org["']/i, "Megan information page does not use the retired organization identifier");
 assert.doesNotMatch(meganInfo, /Cloudflare Access|Gmail, Google Calendar and other external service connections are not currently enabled/i, "Megan page does not publish obsolete sign-in or integration details");
+const companyTerms = read("terms.html");
+assert.ok(companyTerms.includes("Melyqra Guard"), "company terms include the current Guard product name");
+assert.doesNotMatch(companyTerms, /SmartPremises AI|Melyqra Pay|M-Pesa payment infrastructure/i, "company terms do not publish retired product names");
+
 for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-explained", "whatsapp-crm-for-business-teams", "ai-cctv-monitoring-and-privacy"]) {
   assert.ok(mainSitemap.includes("https://melyqratech.site/insights/" + slug), "main sitemap includes insight " + slug);
   assert.ok(existsSync(join(process.cwd(), "app/insights/[slug]/page.tsx")), "static insight route source exists");
@@ -100,6 +104,10 @@ const llms = read("llms.txt");
 for (const phrase of ["Melyqra Tech", "Megan AI", "MCRM", "iHotel", "Melyqra Guard"]) assert.ok(llms.includes(phrase), "AI-readable profile includes " + phrase);
 assert.ok(llms.includes("https://appagg.com/windows/foodanddining/ihotel-africa-45829382.html"), "AI-readable profile includes iHotel's independently published app listing");
 assert.ok(!llms.includes("Melyqra Pay"), "AI-readable profile excludes the retired payment project");
+for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-explained", "whatsapp-crm-for-business-teams", "ai-cctv-monitoring-and-privacy"]) {
+  assert.ok(llms.includes("https://melyqratech.site/insights/" + slug), "AI-readable profile links to insight " + slug);
+}
+
 assert.match(home, /name="viewport"/i, "homepage has a mobile viewport");
 assert.match(home, /property="og:title"/i, "homepage has Open Graph metadata");
 assert.ok(existsSync(join(out, "assets/css/style.css")), "legacy service pages retain their stylesheet");
@@ -125,6 +133,8 @@ assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available
 const workerSource = readFileSync(join(process.cwd(), "worker.js"), "utf8");
 assert.ok(workerSource.includes('path === "/mpesa-integration-kenya"'), "legacy payment URL redirects away from the retired page");
 assert.ok(!workerSource.includes("https://melyqratech.site/mpesa-integration-kenya"), "Worker sitemap no longer publishes the retired payment URL");
+assert.doesNotMatch(workerSource, /Melyqra Pay|M-Pesa payment infrastructure|melyqra\.melyqratech\.site/i, "Worker fallback pages exclude the retired payment product");
+
 
 const config = JSON.parse(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"));
 assert.equal(config.assets.directory, "./out", "Cloudflare serves the Next.js static export");
