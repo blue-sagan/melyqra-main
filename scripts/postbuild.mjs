@@ -79,12 +79,12 @@ for (const [constantName, fileName] of discoveryAssets) {
   }
 }
 
-updatedWorker = workerLines.join("\\n");
+updatedWorker = workerLines.join(String.fromCharCode(10));
 const llmsRoute = 'if (url.pathname === "/llms.txt") return textResponse(LLMS, "text/plain; charset=utf-8", request.method);';
 if (!updatedWorker.includes(llmsRoute)) {
   const robotsRoute = 'if (url.pathname === "/robots.txt") return textResponse(ROBOTS, "text/plain; charset=utf-8", request.method);';
   if (!updatedWorker.includes(robotsRoute)) throw new Error("Worker robots route is missing");
-  updatedWorker = updatedWorker.replace(robotsRoute, llmsRoute + "\\n    " + robotsRoute);
+  updatedWorker = updatedWorker.replace(robotsRoute, llmsRoute + String.fromCharCode(10) + "    " + robotsRoute);
 }
 
 writeFileSync(workerPath, updatedWorker);
