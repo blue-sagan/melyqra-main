@@ -3,6 +3,8 @@ name: Build and deploy Melyqra Tech
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [manual-release]
   workflow_dispatch:
 
 permissions:
@@ -28,12 +30,12 @@ jobs:
       - name: Verify SEO metadata and deploy contents
         run: npm test
       - name: Require Cloudflare deployment credentials
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/manual-release' && github.event_name != 'pull_request'
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID repository secret"; exit 1; }
       - name: Deploy Melyqra Tech to Cloudflare Workers
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/manual-release' && github.event_name != 'pull_request'
         run: npx --yes wrangler@4 deploy --config wrangler.jsonc
       - name: Summarize pull request
         if: github.event_name == 'pull_request'
