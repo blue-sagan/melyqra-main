@@ -82,7 +82,7 @@ for (const file of ["ai-solutions.html", "digital-solutions.html", "software-dev
   const source = read(file);
   assert.doesNotMatch(source, /#org["']/i, file + " uses the canonical Organization entity identifier");
 }
-assert.ok(!read("README.md").includes("SmartPremises AI"), "company repository documentation uses the current Melyqra Guard name");
+assert.ok(!readFileSync(join(process.cwd(), "README.md"), "utf8").includes("SmartPremises AI"), "company repository documentation uses the current Melyqra Guard name");
 
 const exportedPage = (route) => [
   join(out, route + ".html"),
