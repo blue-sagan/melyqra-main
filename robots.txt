@@ -1,4 +1,38 @@
+# Search and citation crawlers are welcome.
 User-agent: *
 Allow: /
+
+# Explicitly allow AI answer/search crawlers.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# Do not permit model-training crawlers.
+# These rules do not block the search crawlers listed above.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
 
 Sitemap: https://melyqratech.site/sitemap.xml
