@@ -63,6 +63,9 @@ const mainSitemap = read("sitemap-main.xml");
 assert.ok(meganInfo.includes("https://melyqratech.site/#organization"), "Megan information page links to the canonical company entity");
 assert.doesNotMatch(meganInfo, /#org["']/i, "Megan information page does not use the retired organization identifier");
 assert.doesNotMatch(meganInfo, /Cloudflare Access|Gmail, Google Calendar and other external service connections are not currently enabled/i, "Megan page does not publish obsolete sign-in or integration details");
+const meganOgDescription = meganInfo.match(/property="og:description" content="([^"]+)"/)?.[1] ?? "";
+assert.ok(meganOgDescription.length > 0 && meganOgDescription.length <= 80, "Megan corporate page has a concise social description");
+
 const companyTerms = read("terms.html");
 assert.ok(companyTerms.includes("Melyqra Guard"), "company terms include the current Guard product name");
 assert.doesNotMatch(companyTerms, /SmartPremises AI|Melyqra Pay|M-Pesa payment infrastructure/i, "company terms do not publish retired product names");
