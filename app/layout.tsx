@@ -96,6 +96,7 @@ const organization = {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       url: "https://ihotel.melyqratech.site/",
+      sameAs: ["https://appagg.com/windows/foodanddining/ihotel-africa-45829382.html"],
       description:
         "Hospitality management software for hotel and restaurant operations, including room workflows, staff tools, QR menus and stock visibility.",
       publisher: { "@id": "https://melyqratech.site/#organization" },
