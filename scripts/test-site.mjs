@@ -95,6 +95,11 @@ for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-exp
   assert.ok(file, "insight article is exported: " + slug);
   const html = readFileSync(file, "utf8");
   assert.match(html, /<title>[^<]+<\/title>/i, "article has a page title: " + slug);
+  const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? "";
+  const pageDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? "";
+  assert.ok(pageTitle.length <= 60, "article title stays within the audit limit: " + slug);
+  assert.ok(pageDescription.length <= 160, "article description stays within the audit limit: " + slug);
+
   assert.match(html, /name="description"/i, "article has a meta description: " + slug);
   assert.match(html, /rel="canonical"/i, "article has a canonical URL: " + slug);
   assert.match(html, /property="og:title"/i, "article has Open Graph title: " + slug);
