@@ -63,9 +63,11 @@ assert.match(home, /application\/ld\+json/, "homepage includes structured organi
 assert.ok(home.includes("https://melyqratech.site/#organization"), "structured data exposes one stable Melyqra Tech organization entity");
 assert.ok(home.includes("https://melyqraguard.melyqratech.site/#software"), "structured data identifies Melyqra Guard as a Melyqra Tech product");
 assert.ok(home.includes("support@melyqratech.site"), "structured data exposes the published company support email");
+assert.ok(home.includes("https://appagg.com/windows/foodanddining/ihotel-africa-45829382.html"), "iHotel structured data references its third-party app listing");
 assert.ok(existsSync(join(out, "llms.txt")), "AI-readable company profile is published");
 const llms = read("llms.txt");
 for (const phrase of ["Melyqra Tech", "Megan AI", "MCRM", "iHotel", "Melyqra Guard"]) assert.ok(llms.includes(phrase), "AI-readable profile includes " + phrase);
+assert.ok(llms.includes("https://appagg.com/windows/foodanddining/ihotel-africa-45829382.html"), "AI-readable profile includes iHotel's independently published app listing");
 assert.ok(!llms.includes("Melyqra Pay"), "AI-readable profile excludes the retired payment project");
 assert.match(home, /name="viewport"/i, "homepage has a mobile viewport");
 assert.match(home, /property="og:title"/i, "homepage has Open Graph metadata");
