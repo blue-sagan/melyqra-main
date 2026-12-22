@@ -10,6 +10,7 @@ assert.ok(existsSync(join(out, "index.html")), "static homepage is exported");
 const home = read("index.html");
 assert.match(home, /<title>[^<]*Melyqra Tech[^<]*<\/title>/i, "homepage has a brand title");
 assert.match(home, /name="description"/i, "homepage has a meta description");
+assert.ok(home.includes("https://melyqraguard.melyqratech.site/"), "homepage links to Melyqra Guard");
 assert.ok(/rel="canonical" href="https:\/\/melyqratech\.site(?:\/)?"/i.test(home), "homepage has the canonical URL");
 assert.ok(home.includes("raw.githubusercontent.com/blue-sagan/melyqra-main/main/NAIROBI%20CINEMATIC%20DRONE%20SHOT%2C%20Shot%20on%20DJI%20MAVIC%203%20CLASSIC.mp4"), "homepage uses the Nairobi MP4 stored in the GitHub repository");
 assert.match(home, /<video[^>]*autoplay/i, "background video is configured for autoplay");
@@ -101,4 +102,3 @@ assert.equal(config.assets.binding, "ASSETS", "Worker asset binding is preserved
 assert.ok(config.previews && typeof config.previews === "object", "Cloudflare Worker previews are enabled for pull requests");
 console.log("Melyqra Tech Next.js export, content, SEO and Cloudflare asset checks passed.");
 
-assert.ok((await readFile("app/page.tsx", "utf8")).includes("https://melyqraguard.melyqratech.site/"), "company homepage links to Melyqra Guard");
