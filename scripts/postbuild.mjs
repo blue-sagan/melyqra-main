@@ -45,13 +45,43 @@ const fallbackPages = Object.fromEntries(
 );
 const workerPath = join(root, "worker.js");
 const workerSource = readFileSync(workerPath, "utf8");
-const updatedWorker = workerSource.replace(
-  /const PAGES = \{[\s\S]*?\};(?=\nconst ROBOTS)/,
+let updatedWorker = workerSource.replace(
+  /const PAGES = \{[\s\S]*?\};(?=\nconst LLMS|\nconst ROBOTS)/,
   "const PAGES = " + JSON.stringify(fallbackPages) + ";"
 );
 
 if (updatedWorker === workerSource) {
   throw new Error("Could not synchronize Worker fallback pages from the Next.js export");
 }
+
+const discoveryAssets = [
+  ["LLMS", "llms.txt"],
+  ["ROBOTS", "robots.txt"],
+  ["MAIN_SITEMAP", "sitemap-main.xml"],
+  ["SITEMAP", "sitemap.xml"],
+];
+
+for (const [constantName, fileName] of discoveryAssets) {
+  const filePath = join(out, fileName);
+  if (!existsSync(filePath)) throw new Error(`Missing exported discovery asset: ${fileName}`);
+  const value = readFileSync(filePath, "utf8");
+  const declaration = `const ${constantName} = ${JSON.stringify(value)};`;
+  const pattern = new RegExp(`const ${constantName} = (?:\\\x60[\\s\\S]*?\\\x60|"(?:\\\\\\.|[^"\\\\])*");`);
+  if (pattern.test(updatedWorker)) {
+    updatedWorker = updatedWorker.replace(pattern, declaration);
+  } else if (constantName === "LLMS") {
+    updatedWorker = updatedWorker.replace("const ROBOTS =", declaration + "\\nconst ROBOTS =");
+  } else {
+    throw new Error(`Worker is missing the ${constantName} discovery constant`);
+  }
+}
+
+const llmsRoute = 'if (url.pathname === "/llms.txt") return textResponse(LLMS, "text/plain; charset=utf-8", request.method);';
+if (!updatedWorker.includes(llmsRoute)) {
+  const robotsRoute = 'if (url.pathname === "/robots.txt") return textResponse(ROBOTS, "text/plain; charset=utf-8", request.method);';
+  if (!updatedWorker.includes(robotsRoute)) throw new Error("Worker robots route is missing");
+  updatedWorker = updatedWorker.replace(robotsRoute, llmsRoute + "\\n    " + robotsRoute);
+}
+
 writeFileSync(workerPath, updatedWorker);
-console.log("Next.js export prepared; legacy routes, legal pages and Worker fallback are synchronized.");
+console.log("Next.js export prepared; legacy routes, AI discovery files and Worker fallback are synchronized.");
