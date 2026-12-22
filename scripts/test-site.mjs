@@ -63,6 +63,9 @@ const mainSitemap = read("sitemap-main.xml");
 assert.ok(meganInfo.includes("https://melyqratech.site/#organization"), "Megan information page links to the canonical company entity");
 assert.doesNotMatch(meganInfo, /#org["']/i, "Megan information page does not use the retired organization identifier");
 assert.doesNotMatch(meganInfo, /Cloudflare Access|Gmail, Google Calendar and other external service connections are not currently enabled/i, "Megan page does not publish obsolete sign-in or integration details");
+const meganOgDescription = meganInfo.match(/property="og:description" content="([^"]+)"/)?.[1] ?? "";
+assert.ok(meganOgDescription.length > 0 && meganOgDescription.length <= 80, "Megan corporate page has a concise social description");
+
 const companyTerms = read("terms.html");
 assert.ok(companyTerms.includes("Melyqra Guard"), "company terms include the current Guard product name");
 assert.doesNotMatch(companyTerms, /SmartPremises AI|Melyqra Pay|M-Pesa payment infrastructure/i, "company terms do not publish retired product names");
@@ -73,6 +76,14 @@ for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-exp
 }
 assert.ok(mainSitemap.includes("https://melyqratech.site/insights</loc>"), "main sitemap includes the insights index");
 assert.ok(home.includes('href="/insights"'), "homepage navigation links to the insights hub");
+const aiSolutions = read("ai-solutions.html");
+assert.ok(aiSolutions.includes('href="/megan-ai"'), "AI solutions page links to the Megan AI product guide");
+for (const file of ["ai-solutions.html", "digital-solutions.html", "software-development.html", "megan-ai.html"]) {
+  const source = read(file);
+  assert.doesNotMatch(source, /#org["']/i, file + " uses the canonical Organization entity identifier");
+}
+assert.ok(!readFileSync(join(process.cwd(), "README.md"), "utf8").includes("SmartPremises AI"), "company repository documentation uses the current Melyqra Guard name");
+
 const exportedPage = (route) => [
   join(out, route + ".html"),
   join(out, route, "index.html"),
@@ -84,6 +95,11 @@ for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-exp
   assert.ok(file, "insight article is exported: " + slug);
   const html = readFileSync(file, "utf8");
   assert.match(html, /<title>[^<]+<\/title>/i, "article has a page title: " + slug);
+  const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? "";
+  const pageDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] ?? "";
+  assert.ok(pageTitle.length <= 60, "article title stays within the audit limit: " + slug);
+  assert.ok(pageDescription.length <= 160, "article description stays within the audit limit: " + slug);
+
   assert.match(html, /name="description"/i, "article has a meta description: " + slug);
   assert.match(html, /rel="canonical"/i, "article has a canonical URL: " + slug);
   assert.match(html, /property="og:title"/i, "article has Open Graph title: " + slug);

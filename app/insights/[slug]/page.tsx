@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!article) return { title: "Insight not found", robots: { index: false, follow: false } };
   const url = `https://melyqratech.site/insights/${article.slug}`;
   return {
-    title: article.title,
+    title: { absolute: article.title },
     description: article.description,
     alternates: { canonical: `/insights/${article.slug}` },
     openGraph: {
