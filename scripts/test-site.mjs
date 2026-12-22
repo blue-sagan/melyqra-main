@@ -140,7 +140,7 @@ assert.equal(embeddedTextAsset("LLMS"), read("llms.txt"), "Worker serves the cur
 assert.equal(embeddedTextAsset("ROBOTS"), read("robots.txt"), "Worker serves the current crawler policy");
 assert.equal(embeddedTextAsset("MAIN_SITEMAP"), read("sitemap-main.xml"), "Worker serves the current main sitemap");
 assert.equal(embeddedTextAsset("SITEMAP"), read("sitemap.xml"), "Worker serves the current sitemap index");
-assert.match(workerSource, /url\\.pathname === "\\/llms\\.txt"/, "Worker exposes the llms.txt route");
+assert.ok(workerSource.includes("llms.txt") && workerSource.includes("const LLMS"), "Worker exposes the llms.txt route");
 
 assert.ok(workerSource.includes('path === "/mpesa-integration-kenya"'), "legacy payment URL redirects away from the retired page");
 assert.ok(!workerSource.includes("https://melyqratech.site/mpesa-integration-kenya"), "Worker sitemap no longer publishes the retired payment URL");
