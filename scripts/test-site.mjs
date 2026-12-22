@@ -59,15 +59,33 @@ assert.doesNotMatch(home, /Melyqra Pay|M-Pesa|waw\.melyqratech\.site/i, "retired
 assert.ok(home.includes("https://mcrm.melyqratech.site/"), "homepage links to MCRM");
 assert.ok(home.includes("https://melyqraguard.melyqratech.site/"), "homepage includes Melyqra Guard in the portfolio");
 const meganInfo = read("megan-ai.html");
+const mainSitemap = read("sitemap-main.xml");
 assert.ok(meganInfo.includes("https://melyqratech.site/#organization"), "Megan information page links to the canonical company entity");
 assert.doesNotMatch(meganInfo, /#org["']/i, "Megan information page does not use the retired organization identifier");
 assert.doesNotMatch(meganInfo, /Cloudflare Access|Gmail, Google Calendar and other external service connections are not currently enabled/i, "Megan page does not publish obsolete sign-in or integration details");
 for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-explained", "whatsapp-crm-for-business-teams", "ai-cctv-monitoring-and-privacy"]) {
-  assert.ok(sitemap.includes("https://melyqratech.site/insights/" + slug), "main sitemap includes insight " + slug);
+  assert.ok(mainSitemap.includes("https://melyqratech.site/insights/" + slug), "main sitemap includes insight " + slug);
   assert.ok(existsSync(join(process.cwd(), "app/insights/[slug]/page.tsx")), "static insight route source exists");
 }
-assert.ok(sitemap.includes("https://melyqratech.site/insights</loc>"), "main sitemap includes the insights index");
+assert.ok(mainSitemap.includes("https://melyqratech.site/insights</loc>"), "main sitemap includes the insights index");
 assert.ok(home.includes('href="/insights"'), "homepage navigation links to the insights hub");
+const exportedPage = (route) => [
+  join(out, route + ".html"),
+  join(out, route, "index.html"),
+  join(out, route),
+].find((candidate) => existsSync(candidate));
+assert.ok(exportedPage("insights"), "insights index is exported");
+for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-explained", "whatsapp-crm-for-business-teams", "ai-cctv-monitoring-and-privacy"]) {
+  const file = exportedPage("insights/" + slug);
+  assert.ok(file, "insight article is exported: " + slug);
+  const html = readFileSync(file, "utf8");
+  assert.match(html, /<title>[^<]+<\/title>/i, "article has a page title: " + slug);
+  assert.match(html, /name="description"/i, "article has a meta description: " + slug);
+  assert.match(html, /rel="canonical"/i, "article has a canonical URL: " + slug);
+  assert.match(html, /property="og:title"/i, "article has Open Graph title: " + slug);
+  assert.match(html, /application\/ld\+json/, "article has structured Article data: " + slug);
+}
+
 
 assert.ok(home.includes("https://ihotel.melyqratech.site/"), "homepage links to iHotel");
 assert.ok(home.includes("https://megan.melyqratech.site/"), "homepage links to Megan");
