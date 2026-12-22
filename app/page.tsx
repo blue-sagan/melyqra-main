@@ -199,8 +199,8 @@ export default function HomePage() {
             </div>
 
             <article className="mt-4 grid gap-5 border border-[#cbd4c7] bg-[#173e32] p-6 text-white sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
-              <div><div className="flex flex-wrap items-center gap-3"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-lime">In development</span><span className="h-px w-8 bg-white/30" /><span className="text-[9px] font-semibold uppercase tracking-[.13em] text-white/55">Computer vision · Security operations</span></div><h3 className="mt-4 text-2xl font-semibold tracking-[-.04em]">SmartPremises AI</h3><p className="mt-2 max-w-[670px] text-sm leading-7 text-white/70">A developing security analytics platform designed to turn existing camera infrastructure into smarter incident detection, escalation and staff attendance workflows.</p></div>
-              <span className="text-4xl font-semibold tracking-[-.08em] text-lime" aria-hidden="true">SP<span className="text-white/40">/AI</span></span>
+              <div><div className="flex flex-wrap items-center gap-3"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-lime">In development</span><span className="h-px w-8 bg-white/30" /><span className="text-[9px] font-semibold uppercase tracking-[.13em] text-white/55">AI security analytics · CCTV operations</span></div><h3 className="mt-4 text-2xl font-semibold tracking-[-.04em]">Melyqra Guard</h3><p className="mt-2 max-w-[670px] text-sm leading-7 text-white/70">An AI security analytics platform in development, designed to add intelligent incident detection, escalation and staff attendance workflows to existing camera infrastructure.</p><a href="https://melyqraguard.melyqratech.site/" target="_blank" rel="noopener noreferrer" className="focus-ring mt-5 inline-flex items-center gap-2 text-xs font-bold text-lime underline underline-offset-4">Explore Melyqra Guard <Arrow /></a></div>
+              <span className="text-4xl font-semibold tracking-[-.08em] text-lime" aria-hidden="true">MG<span className="text-white/40">/AI</span></span>
             </article>
           </div>
         </section>

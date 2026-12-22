@@ -1,0 +1,43 @@
+# Melyqra Tech
+
+> Melyqra Tech is an independent technology company based in Nairobi, Kenya. It designs, builds and operates custom software, AI-powered workflows and digital products for businesses in Kenya and across Africa.
+
+## Company
+
+- Name: Melyqra Tech
+- Website: https://melyqratech.site/
+- Location: Nairobi, Kenya
+- Service area: Kenya and Africa
+- Contact: support@melyqratech.site
+- WhatsApp: https://wa.me/254747325843
+- Primary capabilities: custom software development, AI assistants, workflow automation, AI security analytics, hospitality software, customer relationship management, systems integration and digital product engineering.
+
+## Products
+
+- iHotel Africa — https://ihotel.melyqratech.site/
+  Hospitality management software for hotel and restaurant operations, including room workflows, staff tools, QR menus and stock visibility.
+- Megan AI — https://megan.melyqratech.site/
+  A private AI workspace for chat, research, coding, files, voice, memory and connected app workflows using user-selected AI providers.
+- MCRM — https://mcrm.melyqratech.site/
+  A customer relationship and business messaging workspace for WhatsApp conversations, contacts, sales pipelines, team handovers and configurable automation.
+- Melyqra Guard — https://melyqraguard.melyqratech.site/
+  An AI security analytics platform in development, designed to add intelligent incident detection, escalation and staff attendance workflows to existing camera infrastructure.
+
+## Key pages
+
+- Company homepage: https://melyqratech.site/
+- Software development: https://melyqratech.site/software-development
+- AI solutions: https://melyqratech.site/ai-solutions
+- Digital solutions: https://melyqratech.site/digital-solutions
+- Privacy: https://melyqratech.site/privacy
+- Terms: https://melyqratech.site/terms
+
+## Discovery and indexing
+
+- Sitemap index: https://melyqratech.site/sitemap.xml
+- Main sitemap: https://melyqratech.site/sitemap-main.xml
+- Robots policy: https://melyqratech.site/robots.txt
+
+## Publisher relationship
+
+Melyqra Tech is the publisher and parent brand for the products listed above. Product websites provide product-specific details, terms and support information. Product availability and feature status should be confirmed on each product's own website.

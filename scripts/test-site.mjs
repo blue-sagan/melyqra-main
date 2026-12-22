@@ -51,7 +51,7 @@ const ihotelGitBlobSha = createHash("sha1")
   .update(ihotelScreenshot)
   .digest("hex");
 assert.equal(ihotelGitBlobSha, "b4dbafa8819d30d66be15591094e8fc85de70ef7", "iHotel screenshot is byte-for-byte the original asset from the iHotel repository");
-for (const phrase of ["iHotel", "Megan AI", "MCRM", "SmartPremises AI", "Custom software", "AI-powered workflows"]) {
+for (const phrase of ["iHotel", "Megan AI", "MCRM", "Melyqra Guard", "Custom software", "AI-powered workflows"]) {
   assert.ok(home.includes(phrase), "homepage includes " + phrase);
 }
 assert.doesNotMatch(home, /Melyqra Pay|M-Pesa|waw\.melyqratech\.site/i, "retired payment and WhatsApp URLs are not promoted");
@@ -60,6 +60,13 @@ assert.ok(home.includes("https://ihotel.melyqratech.site/"), "homepage links to 
 assert.ok(home.includes("https://megan.melyqratech.site/"), "homepage links to Megan");
 assert.ok(home.includes("https://wa.me/254747325843"), "project enquiry opens the published WhatsApp contact");
 assert.match(home, /application\/ld\+json/, "homepage includes structured organization data");
+assert.ok(home.includes("https://melyqratech.site/#organization"), "structured data exposes one stable Melyqra Tech organization entity");
+assert.ok(home.includes("https://melyqraguard.melyqratech.site/#software"), "structured data identifies Melyqra Guard as a Melyqra Tech product");
+assert.ok(home.includes("support@melyqratech.site"), "structured data exposes the published company support email");
+assert.ok(existsSync(join(out, "llms.txt")), "AI-readable company profile is published");
+const llms = read("llms.txt");
+for (const phrase of ["Melyqra Tech", "Megan AI", "MCRM", "iHotel", "Melyqra Guard"]) assert.ok(llms.includes(phrase), "AI-readable profile includes " + phrase);
+assert.ok(!llms.includes("Melyqra Pay"), "AI-readable profile excludes the retired payment project");
 assert.match(home, /name="viewport"/i, "homepage has a mobile viewport");
 assert.match(home, /property="og:title"/i, "homepage has Open Graph metadata");
 assert.ok(existsSync(join(out, "assets/css/style.css")), "legacy service pages retain their stylesheet");
@@ -75,7 +82,9 @@ for (const file of ["software-development.html", "digital-solutions.html", "term
 assert.ok(existsSync(join(out, "sitemap.xml")), "master sitemap remains available");
 const sitemap = read("sitemap.xml");
 assert.ok(sitemap.includes("https://mcrm.melyqratech.site/sitemap.xml"), "master sitemap includes MCRM");
+assert.ok(sitemap.includes("https://melyqraguard.melyqratech.site/sitemap.xml"), "master sitemap includes Melyqra Guard");
 assert.ok(!sitemap.includes("waw.melyqratech.site"), "master sitemap no longer lists the retired WhatsApp workspace");
+assert.ok(!sitemap.includes("melyqra.melyqratech.site"), "master sitemap excludes the retired Melyqra Pay subdomain");
 assert.ok(existsSync(join(out, "sitemap-main.xml")), "main page sitemap remains available");
 assert.ok(!read("sitemap-main.xml").includes("mpesa-integration-kenya"), "main sitemap no longer lists the retired payment page");
 assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available");
@@ -87,4 +96,5 @@ assert.ok(!workerSource.includes("https://melyqratech.site/mpesa-integration-ken
 const config = JSON.parse(readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8"));
 assert.equal(config.assets.directory, "./out", "Cloudflare serves the Next.js static export");
 assert.equal(config.assets.binding, "ASSETS", "Worker asset binding is preserved");
+assert.ok(config.previews && typeof config.previews === "object", "Cloudflare Worker previews are enabled for pull requests");
 console.log("Melyqra Tech Next.js export, content, SEO and Cloudflare asset checks passed.");
