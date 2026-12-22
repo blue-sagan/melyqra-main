@@ -34,5 +34,5 @@ Production is deployed to the existing Cloudflare Worker `melyqra-main` on `http
 
 - Keep the `melyqra-main` Worker, its custom domain, and its `ASSETS` binding.
 - Do not deploy this site to Netlify.
-- The separate `blue-sagan/melyqra` repository is not this website; it is reserved for the SmartPremises AI Rust/CCTV project.
+- The separate `blue-sagan/melyqra` repository is not this website; it is used for the Melyqra Guard Rust/CCTV security analytics project.
 - Existing service pages and legal documents remain available. The retired payment-integration page redirects to the current software-development services page.
