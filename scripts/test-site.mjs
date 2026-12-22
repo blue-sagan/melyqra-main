@@ -73,7 +73,7 @@ const exportedPage = (route) => [
   join(out, route + ".html"),
   join(out, route, "index.html"),
   join(out, route),
-].find((candidate) => existsSync(candidate));
+].find((candidate) => existsSync(candidate) && statSync(candidate).isFile());
 assert.ok(exportedPage("insights"), "insights index is exported");
 for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-explained", "whatsapp-crm-for-business-teams", "ai-cctv-monitoring-and-privacy"]) {
   const file = exportedPage("insights/" + slug);
