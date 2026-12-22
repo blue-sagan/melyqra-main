@@ -60,22 +60,26 @@ const discoveryAssets = [
   ["MAIN_SITEMAP", "sitemap-main.xml"],
   ["SITEMAP", "sitemap.xml"],
 ];
+const workerLines = updatedWorker.split(/\\r?\\n/);
 
 for (const [constantName, fileName] of discoveryAssets) {
   const filePath = join(out, fileName);
   if (!existsSync(filePath)) throw new Error(`Missing exported discovery asset: ${fileName}`);
   const value = readFileSync(filePath, "utf8");
   const declaration = `const ${constantName} = ${JSON.stringify(value)};`;
-  const pattern = new RegExp(`const ${constantName} = (?:\\\x60[\\s\\S]*?\\\x60|"(?:\\\\\\.|[^"\\\\])*");`);
-  if (pattern.test(updatedWorker)) {
-    updatedWorker = updatedWorker.replace(pattern, declaration);
+  const lineIndex = workerLines.findIndex((line) => line.startsWith(`const ${constantName} = `));
+  if (lineIndex >= 0) {
+    workerLines[lineIndex] = declaration;
   } else if (constantName === "LLMS") {
-    updatedWorker = updatedWorker.replace("const ROBOTS =", declaration + "\\nconst ROBOTS =");
+    const robotsIndex = workerLines.findIndex((line) => line.startsWith("const ROBOTS = "));
+    if (robotsIndex < 0) throw new Error("Worker is missing the ROBOTS discovery constant");
+    workerLines.splice(robotsIndex, 0, declaration);
   } else {
     throw new Error(`Worker is missing the ${constantName} discovery constant`);
   }
 }
 
+updatedWorker = workerLines.join("\\n");
 const llmsRoute = 'if (url.pathname === "/llms.txt") return textResponse(LLMS, "text/plain; charset=utf-8", request.method);';
 if (!updatedWorker.includes(llmsRoute)) {
   const robotsRoute = 'if (url.pathname === "/robots.txt") return textResponse(ROBOTS, "text/plain; charset=utf-8", request.method);';
