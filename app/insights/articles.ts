@@ -13,8 +13,8 @@ export type InsightArticle = {
 export const insightArticles: InsightArticle[] = [
   {
     slug: "hotel-management-software-kenya",
-    title: "How to choose hotel management software in Kenya",
-    description: "A practical checklist for evaluating hotel operations software: room workflows, staff permissions, QR restaurant ordering, inventory, reporting and data protection.",
+    title: "Hotel management software in Kenya: what to check",
+    description: "A practical guide to hotel software: room workflows, staff permissions, QR ordering, inventory, reporting and data protection.",
     category: "Hospitality technology",
     productName: "iHotel Africa",
     productUrl: "https://ihotel.melyqratech.site/",
@@ -34,7 +34,7 @@ export const insightArticles: InsightArticle[] = [
   },
   {
     slug: "private-ai-workspace-explained",
-    title: "What is a private AI workspace, and how should a business use one?",
+    title: "Private AI workspaces: models, data and approvals",
     description: "Understand model choice, private knowledge, connected apps, voice workflows, approvals and the data controls to check in an AI workspace.",
     category: "Artificial intelligence",
     productName: "Megan AI",
@@ -55,7 +55,7 @@ export const insightArticles: InsightArticle[] = [
   },
   {
     slug: "whatsapp-crm-for-business-teams",
-    title: "How a WhatsApp CRM helps business teams manage customer follow-up",
+    title: "WhatsApp CRM: managing customer follow-up",
     description: "A practical guide to shared WhatsApp inboxes, contact records, sales pipelines, approved templates, automations and safe AI-assisted replies.",
     category: "Customer operations",
     productName: "MCRM",
@@ -76,8 +76,8 @@ export const insightArticles: InsightArticle[] = [
   },
   {
     slug: "ai-cctv-monitoring-and-privacy",
-    title: "Planning AI CCTV monitoring: cameras, alerts and privacy",
-    description: "What to assess before introducing AI-assisted CCTV analytics: camera compatibility, edge processing, alert review, data access, retention and deployment readiness.",
+    title: "AI CCTV monitoring: cameras, alerts and privacy",
+    description: "What to assess before AI CCTV analytics: camera compatibility, edge processing, alert review, data access and retention.",
     category: "AI security analytics",
     productName: "Melyqra Guard",
     productUrl: "https://melyqraguard.melyqratech.site/",
