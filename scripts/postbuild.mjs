@@ -60,7 +60,7 @@ const discoveryAssets = [
   ["MAIN_SITEMAP", "sitemap-main.xml"],
   ["SITEMAP", "sitemap.xml"],
 ];
-const workerLines = updatedWorker.split(/\\r?\\n/);
+const workerLines = updatedWorker.split(String.fromCharCode(10));
 
 for (const [constantName, fileName] of discoveryAssets) {
   const filePath = join(out, fileName);
