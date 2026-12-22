@@ -33,6 +33,13 @@
 - Privacy: https://melyqratech.site/privacy
 - Terms: https://melyqratech.site/terms
 
+## Insights and practical guides
+
+- Choosing hotel management software in Kenya: https://melyqratech.site/insights/hotel-management-software-kenya
+- Understanding a private AI workspace: https://melyqratech.site/insights/private-ai-workspace-explained
+- WhatsApp CRM for business teams: https://melyqratech.site/insights/whatsapp-crm-for-business-teams
+- Planning AI CCTV monitoring and privacy: https://melyqratech.site/insights/ai-cctv-monitoring-and-privacy
+
 ## Discovery and indexing
 
 - Sitemap index: https://melyqratech.site/sitemap.xml
