@@ -131,6 +131,17 @@ assert.ok(!read("sitemap-main.xml").includes("mpesa-integration-kenya"), "main s
 assert.ok(existsSync(join(out, "icons/icon.svg")), "brand icon remains available");
 
 const workerSource = readFileSync(join(process.cwd(), "worker.js"), "utf8");
+const embeddedTextAsset = (name) => {
+  const line = workerSource.split("\\n").find((entry) => entry.startsWith("const " + name + " = "));
+  assert.ok(line, "Worker embeds " + name);
+  return JSON.parse(line.slice(("const " + name + " = ").length).replace(/;$/, ""));
+};
+assert.equal(embeddedTextAsset("LLMS"), read("llms.txt"), "Worker serves the current AI-readable company profile");
+assert.equal(embeddedTextAsset("ROBOTS"), read("robots.txt"), "Worker serves the current crawler policy");
+assert.equal(embeddedTextAsset("MAIN_SITEMAP"), read("sitemap-main.xml"), "Worker serves the current main sitemap");
+assert.equal(embeddedTextAsset("SITEMAP"), read("sitemap.xml"), "Worker serves the current sitemap index");
+assert.match(workerSource, /url\\.pathname === "\\/llms\\.txt"/, "Worker exposes the llms.txt route");
+
 assert.ok(workerSource.includes('path === "/mpesa-integration-kenya"'), "legacy payment URL redirects away from the retired page");
 assert.ok(!workerSource.includes("https://melyqratech.site/mpesa-integration-kenya"), "Worker sitemap no longer publishes the retired payment URL");
 assert.doesNotMatch(workerSource, /Melyqra Pay|M-Pesa payment infrastructure|melyqra\.melyqratech\.site/i, "Worker fallback pages exclude the retired payment product");
