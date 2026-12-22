@@ -62,6 +62,17 @@ const products = [
     previewTitle: "Protected workspace",
     previewText: "Open MCRM to sign in and view the live application.",
   },
+  {
+    index: "04 / SECURITY ANALYTICS",
+    name: "Melyqra Guard",
+    status: "Platform in development",
+    description: "AI-assisted CCTV monitoring, perimeter intelligence, camera health alerts and incident workflows for homes, estates and commercial premises.",
+    href: "https://melyqraguard.melyqratech.site/",
+    action: "Explore Melyqra Guard",
+    screenshot: null,
+    previewTitle: "AI security analytics",
+    previewText: "Explore the Melyqra Guard platform for camera monitoring and security incident workflows.",
+  },
 ];
 
 function Arrow() {
