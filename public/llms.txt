@@ -16,6 +16,7 @@
 
 - iHotel Africa — https://ihotel.melyqratech.site/
   Hospitality management software for hotel and restaurant operations, including room workflows, staff tools, QR menus and stock visibility.
+  Third-party Windows app listing: https://appagg.com/windows/foodanddining/ihotel-africa-45829382.html
 - Megan AI — https://megan.melyqratech.site/
   A private AI workspace for chat, research, coding, files, voice, memory and connected app workflows using user-selected AI providers.
 - MCRM — https://mcrm.melyqratech.site/
