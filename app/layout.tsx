@@ -53,6 +53,7 @@ const organization = {
       description:
         "Technology company offering custom software development, artificial intelligence and digital solutions for businesses in Kenya and across Africa.",
       logo: "https://melyqratech.site/icons/icon-512.png",
+      email: "support@melyqratech.site",
       areaServed: [{ "@type": "Country", name: "Kenya" }, { "@type": "Continent", name: "Africa" }],
       address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
       knowsAbout: [
@@ -66,7 +67,8 @@ const organization = {
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+254747325843",
-        contactType: "sales",
+        email: "support@melyqratech.site",
+        contactType: "customer support",
         areaServed: "KE",
         availableLanguage: ["English", "Swahili"],
       },
@@ -81,42 +83,42 @@ const organization = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://ihotel.melyqratech.site/#software",
-      "name": "iHotel",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "url": "https://ihotel.melyqratech.site/",
-      "description": "Hotel and restaurant operations software for rooms, staff, QR menus, orders and inventory.",
-      "publisher": { "@id": "https://melyqratech.site/#organization" }
+      name: "iHotel",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url: "https://ihotel.melyqratech.site/",
+      description: "Hotel and restaurant operations software for rooms, staff, QR menus, orders and inventory.",
+      publisher: { "@id": "https://melyqratech.site/#organization" }
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://megan.melyqratech.site/#software",
-      "name": "Megan AI",
-      "applicationCategory": "AIApplication",
-      "operatingSystem": "Web",
-      "url": "https://megan.melyqratech.site/",
-      "description": "A personal AI assistant for research, task planning and user-controlled work preparation.",
-      "publisher": { "@id": "https://melyqratech.site/#organization" }
+      name: "Megan AI",
+      applicationCategory: "AIApplication",
+      operatingSystem: "Web",
+      url: "https://megan.melyqratech.site/",
+      description: "A personal AI assistant for research, task planning and user-controlled work preparation.",
+      publisher: { "@id": "https://melyqratech.site/#organization" }
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://mcrm.melyqratech.site/#software",
-      "name": "MCRM",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "url": "https://mcrm.melyqratech.site/",
-      "description": "A customer relationship and messaging workspace for business conversations, contacts and follow-ups.",
-      "publisher": { "@id": "https://melyqratech.site/#organization" }
+      name: "MCRM",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url: "https://mcrm.melyqratech.site/",
+      description: "A customer relationship and messaging workspace for business conversations, contacts and follow-ups.",
+      publisher: { "@id": "https://melyqratech.site/#organization" }
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://melyqraguard.melyqratech.site/#software",
-      "name": "Melyqra Guard",
-      "applicationCategory": "SecurityApplication",
-      "operatingSystem": "Web",
-      "url": "https://melyqraguard.melyqratech.site/",
-      "description": "An AI-assisted CCTV and perimeter security analytics platform for incident monitoring, escalation and staff attendance workflows.",
-      "publisher": { "@id": "https://melyqratech.site/#organization" }
+      name: "Melyqra Guard",
+      applicationCategory: "SecurityApplication",
+      operatingSystem: "Web",
+      url: "https://melyqraguard.melyqratech.site/",
+      description: "An AI-assisted CCTV and perimeter security analytics platform for incident monitoring, escalation and staff attendance workflows.",
+      publisher: { "@id": "https://melyqratech.site/#organization" }
     },
   ],
 };
