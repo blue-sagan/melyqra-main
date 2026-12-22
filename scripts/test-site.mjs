@@ -73,6 +73,14 @@ for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-exp
 }
 assert.ok(mainSitemap.includes("https://melyqratech.site/insights</loc>"), "main sitemap includes the insights index");
 assert.ok(home.includes('href="/insights"'), "homepage navigation links to the insights hub");
+const aiSolutions = read("ai-solutions.html");
+assert.ok(aiSolutions.includes('href="/megan-ai"'), "AI solutions page links to the Megan AI product guide");
+for (const file of ["ai-solutions.html", "digital-solutions.html", "software-development.html", "megan-ai.html"]) {
+  const source = read(file);
+  assert.doesNotMatch(source, /#org["']/i, file + " uses the canonical Organization entity identifier");
+}
+assert.ok(!read("README.md").includes("SmartPremises AI"), "company repository documentation uses the current Melyqra Guard name");
+
 const exportedPage = (route) => [
   join(out, route + ".html"),
   join(out, route, "index.html"),
