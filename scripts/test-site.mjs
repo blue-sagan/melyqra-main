@@ -57,6 +57,18 @@ for (const phrase of ["iHotel", "Megan AI", "MCRM", "Melyqra Guard", "Custom sof
 }
 assert.doesNotMatch(home, /Melyqra Pay|M-Pesa|waw\.melyqratech\.site/i, "retired payment and WhatsApp URLs are not promoted");
 assert.ok(home.includes("https://mcrm.melyqratech.site/"), "homepage links to MCRM");
+assert.ok(home.includes("https://melyqraguard.melyqratech.site/"), "homepage includes Melyqra Guard in the portfolio");
+const meganInfo = read("megan-ai.html");
+assert.ok(meganInfo.includes("https://melyqratech.site/#organization"), "Megan information page links to the canonical company entity");
+assert.doesNotMatch(meganInfo, /#org["']/i, "Megan information page does not use the retired organization identifier");
+assert.doesNotMatch(meganInfo, /Cloudflare Access|Gmail, Google Calendar and other external service connections are not currently enabled/i, "Megan page does not publish obsolete sign-in or integration details");
+for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-explained", "whatsapp-crm-for-business-teams", "ai-cctv-monitoring-and-privacy"]) {
+  assert.ok(sitemap.includes("https://melyqratech.site/insights/" + slug), "main sitemap includes insight " + slug);
+  assert.ok(existsSync(join(process.cwd(), "app/insights/[slug]/page.tsx")), "static insight route source exists");
+}
+assert.ok(sitemap.includes("https://melyqratech.site/insights</loc>"), "main sitemap includes the insights index");
+assert.ok(home.includes('href="/insights"'), "homepage navigation links to the insights hub");
+
 assert.ok(home.includes("https://ihotel.melyqratech.site/"), "homepage links to iHotel");
 assert.ok(home.includes("https://megan.melyqratech.site/"), "homepage links to Megan");
 assert.ok(home.includes("https://wa.me/254747325843"), "project enquiry opens the published WhatsApp contact");
