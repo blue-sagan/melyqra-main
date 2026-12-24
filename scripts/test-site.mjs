@@ -75,7 +75,7 @@ for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-exp
   assert.ok(existsSync(join(process.cwd(), "app/insights/[slug]/page.tsx")), "static insight route source exists");
 }
 assert.ok(mainSitemap.includes("https://melyqratech.site/insights</loc>"), "main sitemap includes the insights index");
-assert.ok(home.includes('href="/insights"'), "homepage navigation links to the insights hub");
+assert.ok(home.includes('href="/blog"'), "homepage navigation links to the blog");
 const aiSolutions = read("ai-solutions.html");
 assert.ok(aiSolutions.includes('href="/megan-ai"'), "AI solutions page links to the Megan AI product guide");
 for (const file of ["ai-solutions.html", "digital-solutions.html", "software-development.html", "megan-ai.html"]) {
