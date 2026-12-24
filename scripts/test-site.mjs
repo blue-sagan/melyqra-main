@@ -90,6 +90,17 @@ const exportedPage = (route) => [
   join(out, route),
 ].find((candidate) => existsSync(candidate) && statSync(candidate).isFile());
 assert.ok(exportedPage("insights"), "insights index is exported");
+assert.ok(exportedPage("blog"), "blog index is exported");
+const blogHtml = readFileSync(exportedPage("blog"), "utf8");
+assert.match(blogHtml, /<title>[^<]*Blog[^<]*Melyqra Tech[^<]*<\\/title>/i, "blog has a branded page title");
+assert.match(blogHtml, /name="description"/i, "blog has a meta description");
+assert.ok(blogHtml.includes('href="https://melyqratech.site/blog"') || blogHtml.includes('href="https://melyqratech.site/blog"'), "blog exposes its canonical URL");
+for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-explained", "whatsapp-crm-for-business-teams", "ai-cctv-monitoring-and-privacy"]) {
+  assert.ok(blogHtml.includes("/insights/" + slug), "blog lists existing article: " + slug);
+}
+assert.ok(home.includes('href="/blog"'), "homepage navigation links to the blog");
+assert.ok(read("sitemap-main.xml").includes("https://melyqratech.site/blog"), "main sitemap includes the blog index");
+
 for (const slug of ["hotel-management-software-kenya", "private-ai-workspace-explained", "whatsapp-crm-for-business-teams", "ai-cctv-monitoring-and-privacy"]) {
   const file = exportedPage("insights/" + slug);
   assert.ok(file, "insight article is exported: " + slug);
